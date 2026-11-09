@@ -4,7 +4,21 @@
 {% block title %}{{ subject.name }} | compile/{% endblock %}
 {% block og_description %}{{ subject.description|default:description|truncatewords:30 }}{% endblock %}
 {% block og_title %}{{ subject.name }} | compile/{% endblock %}
+{% block description %}{{ subject.description|default:description|truncatewords:30 }}{% endblock %}
 {% block adsense %}{% include "_adsense.html" %}{% endblock %}
+
+{% block seo %}
+{% with site=request.scheme|add:"://"|add:request.get_host %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Course","name":"{{ subject.name|escapejs }}","description":"{% if subject.description %}{{ subject.description|escapejs }}{% else %}{{ subject.code|escapejs }} course: lessons, quizzes and flashcards.{% endif %}","url":"{{ site }}{{ request.path }}","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"compile/","url":"{{ site }}/"}},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Courses","item":"{{ site }}{% url 'subjects:list' %}"},
+{"@type":"ListItem","position":2,"name":"{{ subject.name|escapejs }}"}]}
+]}
+</script>
+{% endwith %}
+{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/learn.css' %}?v=1.5">

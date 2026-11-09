@@ -1,6 +1,9 @@
+import json
+import re
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
@@ -80,6 +83,46 @@ class CoreViewTests(TestCase):
 			self.assertContains(self.client.get(reverse("home")), tag, html=True)
 		with self.settings(GOOGLE_SITE_VERIFICATION='<meta name="google-site-verification" content="abc123" />'):
 			self.assertContains(self.client.get(reverse("home")), tag, html=True)
+
+	def test_analytics_scripts_load_only_when_ids_are_set_and_never_for_staff(self):
+		with self.settings(GA4_MEASUREMENT_ID="", CLARITY_PROJECT_ID=""):
+			response = self.client.get(reverse("home"))
+			self.assertNotContains(response, "googletagmanager.com")
+			self.assertNotContains(response, "clarity.ms")
+			self.assertNotContains(response, "cookie-banner")
+		with self.settings(GA4_MEASUREMENT_ID="G-TEST123", CLARITY_PROJECT_ID="clar1ty"):
+			response = self.client.get(reverse("home"))
+			self.assertContains(response, "googletagmanager.com/gtag/js?id=G-TEST123")
+			self.assertContains(response, '"clarity","script","clar1ty"')
+			# Nothing loads by itself: no script tag points at either service until the banner's "Allow" runs loadAnalytics.
+			self.assertNotContains(response, '<script async src="https://www.googletagmanager.com')
+			self.assertContains(response, 'id="cookie-banner"')
+			self.assertContains(response, 'data-consent="no"')
+			self.assertContains(response, 'id="cookie-reset"')
+			self.client.force_login(User.objects.create_user("phil", password="x", is_staff=True))
+			response = self.client.get(reverse("home"))
+			self.assertNotContains(response, "googletagmanager.com")
+			self.assertNotContains(response, "clarity.ms")
+			self.assertNotContains(response, "cookie-banner")
+
+	def test_every_sitemap_page_opens_with_a_canonical_link_and_valid_json_ld(self):
+		subject = Subject.objects.create(name='Maths "Core" & <More>', code="MATH", description='Line one\nsays "hi"')
+		Lesson.objects.create(subject=subject, title='Sets: "A" & <B>', content="<p>Union&nbsp;and \"intersection\".</p>")
+		paths = re.findall(r"<loc>http://testserver([^<]+)</loc>", self.client.get("/sitemap.xml").content.decode())
+		self.assertGreater(len(paths), 9)
+		typed = set()
+		for path in paths:
+			with self.subTest(path=path):
+				response = self.client.get(path)
+				self.assertEqual(response.status_code, 200)
+				body = response.content.decode()
+				self.assertEqual(body.count('<link rel="canonical" href="http://testserver%s">' % path), 1)
+				for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', body, re.S):
+					data = json.loads(block)
+					typed.update(item["@type"] for item in data.get("@graph", [data]))
+		self.assertLessEqual({"WebSite", "Course", "LearningResource", "BreadcrumbList"}, typed)
+		lesson_page = self.client.get(paths[-1])
+		self.assertContains(lesson_page, '<meta name="description" content="Union and &quot;intersection&quot;.">')
 
 	def test_home_counts_only_active_lessons_and_questions(self):
 		subject = Subject.objects.create(name="Mathematics", code="MATH")

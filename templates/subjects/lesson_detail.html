@@ -3,7 +3,23 @@
 
 {% block title %}{{ lesson.title }} | compile/{% endblock %}
 {% block og_title %}{{ lesson.title }} | compile/{% endblock %}
+{% block description %}{{ lesson.content|plain_text|truncatewords:28 }}{% endblock %}
+{% block og_description %}{{ lesson.content|plain_text|truncatewords:28 }}{% endblock %}
 {% block adsense %}{% include "_adsense.html" %}{% endblock %}
+
+{% block seo %}
+{% with site=request.scheme|add:"://"|add:request.get_host %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"LearningResource","name":"{{ lesson.title|escapejs }}","description":"{{ lesson.content|plain_text|truncatewords:28|escapejs }}","url":"{{ site }}{{ request.path }}","learningResourceType":"Lesson","inLanguage":"en","isAccessibleForFree":true,"dateModified":"{{ lesson.updated_at|date:'c' }}","isPartOf":{"@type":"Course","name":"{{ subject.name|escapejs }}","url":"{{ site }}{% url 'subjects:detail' subject.slug %}"},"provider":{"@type":"Organization","name":"compile/","url":"{{ site }}/"}},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Courses","item":"{{ site }}{% url 'subjects:list' %}"},
+{"@type":"ListItem","position":2,"name":"{{ subject.name|escapejs }}","item":"{{ site }}{% url 'subjects:detail' subject.slug %}"},
+{"@type":"ListItem","position":3,"name":"{{ lesson.title|escapejs }}"}]}
+]}
+</script>
+{% endwith %}
+{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/subjects.css' %}?v=9.4">

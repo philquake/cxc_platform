@@ -1,8 +1,15 @@
+import html as html_lib
 import re
 from django import template
+from django.utils.html import strip_tags
 from django.utils.safestring import mark_safe
 
 register = template.Library()
+
+@register.filter
+def plain_text(value):
+    # For meta descriptions: striptags alone leaves entities like &nbsp;, which would show as literal text.
+    return " ".join(html_lib.unescape(strip_tags(str(value))).split())
 
 @register.filter
 def optimize_images(html, transform="c_limit,w_900,q_auto,f_auto"):

@@ -25,6 +25,9 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 # The content value of Search Console's HTML-tag verification (URL-prefix property); set it blank to drop the tag.
 GOOGLE_SITE_VERIFICATION = env("GOOGLE_SITE_VERIFICATION", default="FqUC-GbcN9zVyQBOOH2eb2M4YhRqEE5uFOQ9EWCXAD0")
+# Analytics ids (GA4 "G-XXXXXXX", Microsoft Clarity project id); blank leaves the script out of base.html.
+GA4_MEASUREMENT_ID = env("GA4_MEASUREMENT_ID", default="")
+CLARITY_PROJECT_ID = env("CLARITY_PROJECT_ID", default="")
 if not DEBUG:
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = 31536000

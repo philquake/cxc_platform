@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="{% static 'css/base.css' %}?v=3.5">
     <link rel="stylesheet" href="{% static 'css/layout.css' %}?v=3.2">
-    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=2.5">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=2.6">
 
     {% block extra_css %}{% endblock %}
     <script>document.documentElement.classList.add("js");</script>
@@ -35,6 +35,25 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     {% endwith %}
+    {# One address per page for search engines: query strings (search terms, filters) are dropped. #}
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    {# Analytics need their ids set and the visitor's "Allow" on the cookie banner (below the footer); never for staff, so admin visits stay out of the numbers. #}
+    {% if not user.is_staff %}{% if ga4_id or clarity_id %}
+    <script>
+    function loadAnalytics() {
+      {% if ga4_id %}
+      var g = document.createElement("script"); g.async = true;
+      g.src = "https://www.googletagmanager.com/gtag/js?id={{ ga4_id|urlencode }}"; document.head.appendChild(g);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date()); gtag("config", "{{ ga4_id|escapejs }}");
+      {% endif %}
+      {% if clarity_id %}
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","{{ clarity_id|escapejs }}");
+      {% endif %}
+    }
+    try { if (localStorage.getItem("analytics-consent") === "yes") loadAnalytics(); } catch (e) {}
+    </script>
+    {% endif %}{% endif %}
     {# Ads load only on content pages that fill this block (AdSense inventory policy). #}
     {% block adsense %}{% endblock %}
     {% block seo %}{% endblock %}
@@ -51,7 +70,7 @@
     </ul>
     <div class="nav-actions">
       {% if user.is_authenticated %}
-        <a class="nav-user" href="{% url 'account' %}">{{ user.get_username }}</a>
+        <a class="nav-user" href="{% url 'account' %}" data-clarity-mask="true">{{ user.get_username }}</a>
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
           <button type="submit" class="nav-quiet">Sign out</button>
@@ -63,7 +82,8 @@
     </div>
   </nav>
 
-  <main id="main" tabindex="-1">
+  {# Clarity replays of signed-in students show layout and clicks only: names, scores and answers are masked. #}
+  <main id="main" tabindex="-1"{% if user.is_authenticated %} data-clarity-mask="true"{% endif %}>
     {% if user.is_authenticated and not user.email %}
       <ul class="messages" role="status">
         <li class="message message-warning">Add an email address so you can reset your password if you forget it. <a href="{% url 'account' %}">Add your email</a></li>
@@ -99,6 +119,7 @@
         <a href="mailto:tutorcole15@gmail.com?subject=Problem%20on%20compile%2F">Report a problem</a>
         <a href="{% url 'terms' %}">Terms of use</a>
         <a href="{% url 'privacy' %}">Privacy policy</a>
+        {% if not user.is_staff %}{% if ga4_id or clarity_id %}<a href="#cookie-banner" id="cookie-reset">Cookie choices</a>{% endif %}{% endif %}
         <a href="#main">Back to top &uarr;</a>
       </nav>
     </div>
@@ -108,6 +129,36 @@
       <span>Not affiliated with CXC.</span>
     </div>
   </footer>
+  {% if not user.is_staff %}{% if ga4_id or clarity_id %}
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie choice" hidden>
+    <p>We use analytics cookies to see how the site is used so we can improve it. <a href="{% url 'privacy' %}">Privacy policy</a></p>
+    <div class="cookie-actions">
+      <button type="button" class="btn-accent" data-consent="yes">Allow analytics</button>
+      <button type="button" class="nav-quiet" data-consent="no">No thanks</button>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var banner = document.getElementById("cookie-banner"), choice;
+    // Storage blocked: no choice can be kept, so the banner stays hidden and analytics stay off.
+    try { choice = localStorage.getItem("analytics-consent"); } catch (e) { return; }
+    if (!choice) banner.hidden = false;
+    banner.addEventListener("click", function (event) {
+      var answer = event.target.getAttribute("data-consent");
+      if (!answer) return;
+      localStorage.setItem("analytics-consent", answer);
+      banner.hidden = true;
+      if (answer === "yes") loadAnalytics();
+    });
+    // Reloading is what stops scripts that an earlier "Allow" already started.
+    document.getElementById("cookie-reset").addEventListener("click", function (event) {
+      event.preventDefault();
+      localStorage.removeItem("analytics-consent");
+      location.reload();
+    });
+  })();
+  </script>
+  {% endif %}{% endif %}
   <script src="{% static 'js/site.js' %}?v=1.1" defer></script>
 </body>
 

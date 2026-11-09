@@ -318,3 +318,15 @@ body :is(.btn, .btn-accent, .btn-ghost, .btn-primary-lg, .btn-outline-lg, .btn-o
 :is(.content-header, .learn-band .learn-wrap, .lesson-head) > :is(h1, p, nav) { animation: rise-in 520ms var(--ease-out) backwards; }
 :is(.content-header, .learn-band .learn-wrap, .lesson-head) > p { animation-delay: 80ms; }
 :is(.content-header, .learn-band .learn-wrap) > :is(.band-actions, .topic-links, .search-form) { animation: rise-in 520ms var(--ease-out) 160ms backwards; }
+
+/* cookie consent banner (base.html): fixed to the bottom until the visitor answers */
+.cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 720px; margin: 0 auto; padding: 14px 18px; border: 1px solid var(--color-accent); border-radius: 12px; background: var(--color-navy); color: var(--color-panel); }
+.cookie-banner[hidden] { display: none; }
+.cookie-banner p { margin: 0; font-size: 0.95rem; }
+.cookie-banner a { color: inherit; text-decoration: underline; }
+.cookie-banner .nav-quiet { color: inherit; }
+.cookie-actions { display: flex; flex-shrink: 0; gap: 10px; }
+@media (max-width: 560px) {
+  .cookie-banner { flex-direction: column; align-items: stretch; }
+  .cookie-actions { justify-content: flex-end; }
+}

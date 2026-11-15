@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 
 {% block title %}{% if query %}Results for "{{ query }}"{% else %}Search{% endif %} | Compile{% endblock %}
-{% block adsense %}{% if lesson_results or question_results %}{% include "_adsense.html" %}{% endif %}{% endblock %}
+{# No ads and noindex: results pages are navigation screens (AdSense inventory policy). #}
+{% block seo %}<meta name="robots" content="noindex, follow">{% endblock %}
 
 {% block extra_css %}
 {% load static %}

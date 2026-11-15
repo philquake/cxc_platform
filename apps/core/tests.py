@@ -163,6 +163,19 @@ class CoreViewTests(TestCase):
 		self.assertContains(self.client.get(reverse("home")), "adsbygoogle")
 		self.assertNotContains(self.client.get(reverse("search")), "adsbygoogle")
 
+	def test_navigation_and_thin_tool_pages_have_no_ads(self):
+		for name in ("subjects:list", "tools", "sql-practice", "spreadsheet-practice"):
+			self.assertNotContains(self.client.get(reverse(name)), "adsbygoogle", msg_prefix=name)
+		self.assertContains(self.client.get(reverse("binary-converter")), "adsbygoogle")
+
+	def test_search_results_have_no_ads_and_are_noindex(self):
+		response = self.client.get(reverse("search"), {"q": "binary"})
+		self.assertNotContains(response, "adsbygoogle")
+		self.assertContains(response, '<meta name="robots" content="noindex, follow">', html=True)
+
+	def test_privacy_page_discloses_email_collection(self):
+		self.assertContains(self.client.get(reverse("privacy")), "username, email address and password")
+
 	def test_ads_txt_is_served_as_plain_text(self):
 		response = self.client.get("/ads.txt")
 

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-label="Mail merge: a primary document with merge fields like Name and Amount combines with a data file of records to produce one personalised letter per record."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.s{font-size:11px;fill:#5c6e82}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.grid{stroke:#d3dde5}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker></defs>
+<text class="t" x="20" y="22">Primary document</text>
+<rect class="box" x="20" y="32" width="210" height="150" rx="6"/><text class="m" x="34" y="58">Dear «Name»,</text><text class="m" x="34" y="84">Your fees of «Amount»</text><text class="m" x="34" y="102">are due on «Date».</text><text class="m" x="34" y="132">Thank you.</text><text class="s" x="34" y="168">fixed text + merge fields</text>
+<text class="t" x="270" y="22">Data file</text>
+<rect class="ac" x="270" y="32" width="210" height="110" rx="6"/><g class="m"><text x="284" y="54">Name</text><text x="344" y="54">Amount</text><text x="414" y="54">Date</text><line class="grid" x1="278" y1="62" x2="472" y2="62"/><text x="284" y="82">Ann</text><text x="344" y="82">$5000</text><text x="414" y="82">1 Oct</text><text x="284" y="104">Kofi</text><text x="344" y="104">$4500</text><text x="414" y="104">1 Oct</text><text x="284" y="126">Zara</text><text x="344" y="126">$5000</text><text x="414" y="126">8 Oct</text></g>
+<text class="s" x="270" y="160">field names = column headings; one row = one record</text>
+<line class="ln" x1="232" y1="107" x2="262" y2="107"/><line class="ln" x1="482" y1="107" x2="530" y2="107" marker-end="url(#a)"/><text class="s" x="496" y="98" text-anchor="middle">merge</text>
+<text class="t" x="540" y="22">Merged letters</text>
+<rect class="hi" x="560" y="38" width="180" height="46" rx="5"/><text class="m" x="572" y="58">Dear Ann,</text><text class="m" x="572" y="74">fees of $5000, 1 Oct</text>
+<rect class="hi" x="550" y="88" width="180" height="46" rx="5"/><text class="m" x="562" y="108">Dear Kofi,</text><text class="m" x="562" y="124">fees of $4500, 1 Oct</text>
+<rect class="hi" x="540" y="138" width="180" height="46" rx="5"/><text class="m" x="552" y="158">Dear Zara,</text><text class="m" x="552" y="174">fees of $5000, 8 Oct</text>
+<text class="s" x="20" y="214">Steps: 1 create or open the primary document · 2 connect the data file · 3 insert merge fields · 4 preview · 5 finish and merge.</text>
+<text class="s" x="20" y="232">Selective merge: filter the data file so only records that meet a condition are merged.</text>
+</svg>

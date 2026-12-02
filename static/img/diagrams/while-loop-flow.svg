@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-label="Flowchart of a WHILE loop with a sentinel: set total to 0, read a number, while the number is not -1 add it to total and read the next number, then print the total."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.s{font-size:11px;fill:#5c6e82}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker></defs>
+<rect class="hi" x="40" y="10" width="100" height="30" rx="15"/><text class="m" x="90" y="30" text-anchor="middle">Start</text>
+<line class="ln" x1="90" y1="40" x2="90" y2="62" marker-end="url(#a)"/>
+<rect class="hi" x="25" y="64" width="130" height="30"/><text class="m" x="90" y="84" text-anchor="middle">total ← 0</text>
+<line class="ln" x1="90" y1="94" x2="90" y2="116" marker-end="url(#a)"/>
+<polygon class="hi" points="40,148 160,148 150,118 50,118"/><text class="m" x="100" y="138" text-anchor="middle">READ num</text>
+<line class="ln" x1="90" y1="148" x2="90" y2="176" marker-end="url(#a)"/>
+<polygon class="ac" points="90,178 175,216 90,254 5,216"/><text class="m" x="90" y="220" text-anchor="middle">num ≠ -1 ?</text>
+<line class="ln" x1="175" y1="216" x2="270" y2="216" marker-end="url(#a)"/><text class="t" x="222" y="208" text-anchor="middle">Yes</text>
+<rect class="hi" x="272" y="186" width="150" height="30"/><text class="m" x="347" y="206" text-anchor="middle">total ← total + num</text>
+<line class="ln" x1="347" y1="216" x2="347" y2="232" marker-end="url(#a)"/><polygon class="hi" points="287,264 407,264 397,234 297,234" /><text class="m" x="347" y="254" text-anchor="middle">READ num</text>
+<polyline class="ln" points="290,249 250,249 250,162 90,162 90,176" marker-end="url(#a)"/>
+<line class="ln" x1="90" y1="254" x2="90" y2="282" marker-end="url(#a)"/><text class="t" x="102" y="272">No</text>
+<polygon class="hi" points="40,314 160,314 150,284 50,284"/><text class="m" x="100" y="304" text-anchor="middle">PRINT total</text>
+<rect class="hi" x="180" y="294" width="90" height="28" rx="14"/><text class="m" x="225" y="313" text-anchor="middle">Stop</text><line class="ln" x1="160" y1="308" x2="178" y2="308" marker-end="url(#a)"/>
+<text class="m b" x="470" y="60">Pseudocode</text>
+<g class="m"><text x="470" y="88">total ← 0</text><text x="470" y="108">READ num</text><text x="470" y="128">WHILE num ≠ -1</text><text x="490" y="148">total ← total + num</text><text x="490" y="168">READ num</text><text x="470" y="188">ENDWHILE</text><text x="470" y="208">PRINT total</text></g>
+<text class="s" x="470" y="244">The test happens first, so a first value of -1 means</text><text class="s" x="470" y="260">the loop body never runs. -1 is the sentinel: it ends</text><text class="s" x="470" y="276">the input and is not added to the total.</text>
+</svg>

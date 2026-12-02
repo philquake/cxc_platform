@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-label="Flowchart symbols: terminator for start and stop, parallelogram for input and output, rectangle for process, diamond for decision, arrow for direction of flow, each with its pseudocode keyword."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.s{font-size:11px;fill:#5c6e82}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker></defs>
+<rect class="hi" x="15" y="30" width="110" height="46" rx="23"/><text class="m" x="70" y="58" text-anchor="middle">Start / Stop</text>
+<text class="t" x="70" y="104" text-anchor="middle">Terminator</text><text class="s" x="70" y="122" text-anchor="middle">begins or ends</text><text class="m" x="70" y="145" text-anchor="middle">BEGIN / END</text>
+<polygon class="hi" points="165,76 245,76 265,30 185,30"/><text class="m" x="215" y="58" text-anchor="middle">Input</text>
+<text class="t" x="215" y="104" text-anchor="middle">Input / Output</text><text class="s" x="215" y="122" text-anchor="middle">read or display data</text><text class="m" x="215" y="145" text-anchor="middle">READ  PRINT</text>
+<rect class="hi" x="305" y="30" width="110" height="46"/><text class="m" x="360" y="58" text-anchor="middle">total ← a + b</text>
+<text class="t" x="360" y="104" text-anchor="middle">Process</text><text class="s" x="360" y="122" text-anchor="middle">calculate or assign</text><text class="m" x="360" y="145" text-anchor="middle">total ← a + b</text>
+<polygon class="ac" points="505,25 565,53 505,81 445,53"/><text class="m" x="505" y="57" text-anchor="middle">x &gt; 5 ?</text>
+<text class="t" x="505" y="104" text-anchor="middle">Decision</text><text class="s" x="505" y="122" text-anchor="middle">yes or no question</text><text class="m" x="505" y="145" text-anchor="middle">IF … THEN … ELSE</text>
+<line class="ln" x1="610" y1="53" x2="725" y2="53" marker-end="url(#a)"/>
+<text class="t" x="668" y="104" text-anchor="middle">Arrow</text><text class="s" x="668" y="122" text-anchor="middle">direction of flow</text>
+<text class="s" x="15" y="185">A good flowchart has one Start, at least one Stop, every decision labelled Yes and No,</text><text class="s" x="15" y="203">and every path leading to a Stop. Flow normally runs top to bottom.</text>
+<text class="s" x="15" y="228">Relational operators: &lt;  &gt;  =  &lt;=  &gt;=  &lt;&gt;     Logical: AND  OR  NOT     Arithmetic: +  −  *  /  MOD  DIV</text>
+</svg>

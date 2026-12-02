@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-label="IPOS cycle: Input flows to Processing then Output, and Storage connects to Processing in both directions. Examples: keyboard, CPU, monitor, hard disk."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#5c6e82}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker></defs>
+<rect class="box" x="20" y="40" width="190" height="80" rx="8"/><text class="t" x="115" y="72" text-anchor="middle">INPUT</text><text class="s" x="115" y="95" text-anchor="middle">keyboard, mouse, scanner</text>
+<rect class="hi" x="285" y="40" width="190" height="80" rx="8"/><text class="t" x="380" y="72" text-anchor="middle">PROCESSING</text><text class="s" x="380" y="95" text-anchor="middle">CPU: control unit and ALU</text>
+<rect class="box" x="550" y="40" width="190" height="80" rx="8"/><text class="t" x="645" y="72" text-anchor="middle">OUTPUT</text><text class="s" x="645" y="95" text-anchor="middle">monitor, printer, speakers</text>
+<rect class="ac" x="285" y="175" width="190" height="80" rx="8"/><text class="t" x="380" y="207" text-anchor="middle">STORAGE</text><text class="s" x="380" y="230" text-anchor="middle">RAM, ROM, hard disk, flash</text>
+<line class="ln" x1="210" y1="80" x2="283" y2="80" marker-end="url(#a)"/><line class="ln" x1="475" y1="80" x2="548" y2="80" marker-end="url(#a)"/>
+<line class="ln" x1="365" y1="122" x2="365" y2="173" marker-end="url(#a)"/><line class="ln" x1="395" y1="173" x2="395" y2="122" marker-end="url(#a)"/>
+<text class="s" x="350" y="152" text-anchor="end">save</text><text class="s" x="410" y="152">retrieve</text>
+<text class="s" x="20" y="20">Data and instructions enter, are processed, and information leaves. Storage keeps data for later.</text>
+</svg>

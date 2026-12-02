@@ -569,3 +569,25 @@ body:has(.lesson-bar) { padding-bottom: 72px; }
 }
 
 .lesson-meta { margin: 32px 0 0; color: var(--color-text-muted); font-size: 14px; }
+
+/* Lesson diagrams (static SVG images, since lesson HTML is sanitised) and worked-example blocks */
+.lesson-diagram { margin: 1.5rem 0; }
+.lesson-diagram img { display: block; max-width: 100%; height: auto; background: var(--color-panel); border: 1px solid var(--color-panel-border); border-radius: 6px; padding: .5rem; }
+.lesson-diagram figcaption { margin-top: .4rem; font-size: .875rem; color: var(--color-text-muted); }
+.lesson-body .tw { overflow-x: auto; margin: 1rem 0; }
+.lesson-body .mono { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+.lesson-body .pill { display: inline-block; padding: .1rem .6rem; border-radius: 99px; background: var(--color-navy); color: #fff; font-size: .75rem; font-weight: 700; }
+.lesson-body .blank { background: var(--color-sky-bg); font-style: italic; }
+.lesson-body .note { margin: 1rem 0; padding: .6rem 1rem; border-left: 4px solid var(--color-accent); background: var(--color-bg-inset); border-radius: 0 6px 6px 0; }
+.lesson-body .note.err { border-left-color: var(--color-amber); }
+.lesson-body details { margin: .6rem 0; padding: .5rem .9rem; background: var(--color-panel); border: 1px solid var(--color-panel-border); border-radius: 6px; }
+.lesson-body summary { cursor: pointer; font-weight: 700; }
+
+.lesson-body details.beyond { margin: 1.5rem 0; padding: .25rem 1rem; border: 1px dashed var(--color-sky); border-radius: 8px; background: var(--color-panel); }
+.lesson-body details.beyond > summary { cursor: pointer; font-weight: 600; padding: .6rem 0; }
+
+/* wide diagrams stay legible on phones: scroll sideways instead of shrinking the text to 5px */
+@media (max-width: 560px) {
+	.lesson-diagram { overflow-x: auto; }
+	.lesson-diagram img { max-width: none; width: 640px; }
+}

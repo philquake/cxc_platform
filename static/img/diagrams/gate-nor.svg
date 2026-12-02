@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="NOR gate symbol with inputs A and B and output Y">
+<style>text{font-family:Figtree,system-ui,Arial,sans-serif;fill:#2a4059}.g{fill:#e4eef5;stroke:#365c81;stroke-width:2.5;stroke-linejoin:round}.w{fill:none;stroke:#365c81;stroke-width:2.5}.b{fill:#fff;stroke:#365c81;stroke-width:2.5}.n{font-size:15px;font-weight:700}.e{font-family:Consolas,monospace;font-size:13px}.l{font-size:14px;font-weight:700}</style>
+<path class="g" d="M55,25 H85 C125,25 150,45 160,65 C150,85 125,105 85,105 H55 C75,85 75,45 55,25 Z"/>
+<line class="w" x1="12" y1="45" x2="70" y2="45"/><line class="w" x1="12" y1="85" x2="70" y2="85"/>
+<text class="l" x="2" y="39">A</text><text class="l" x="2" y="79">B</text>
+<circle class="b" cx="166" cy="65" r="6"/>
+<line class="w" x1="172" y1="65" x2="215" y2="65"/><text class="l" x="222" y="70">Y</text>
+<text class="n" x="120" y="128" text-anchor="middle">NOR</text><text class="e" x="120" y="145" text-anchor="middle">Y = (A + B)′</text>
+</svg>

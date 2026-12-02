@@ -591,3 +591,5 @@ body:has(.lesson-bar) { padding-bottom: 72px; }
 	.lesson-diagram { overflow-x: auto; }
 	.lesson-diagram img { max-width: none; width: 640px; }
 }
+
+.lesson-diagram.gate img { width: 260px; max-width: 100%; }

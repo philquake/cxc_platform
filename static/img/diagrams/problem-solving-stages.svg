@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-label="Six stages in a row: problem definition, problem analysis, identify and evaluate solutions, select and justify, implementation, review. An arrow loops from review back to problem definition."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.s{font-size:11px;fill:#5c6e82}.b{font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#f0b429}.acl{fill:none;stroke:#b8860b;stroke-width:2}.ln{fill:none;stroke:#365c81;stroke-width:1.5}.grid{stroke:#d3dde5;stroke-width:1}.bar{fill:#5b8db3}</style>
+<defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#365c81"/></marker><marker id="b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0b429"/></marker></defs>
+<g class="b">
+<rect class="hi" x="8" y="30" width="108" height="70" rx="4"/><text x="62" y="58" text-anchor="middle">Problem</text><text x="62" y="75" text-anchor="middle">definition</text>
+<rect class="box" x="134" y="30" width="108" height="70" rx="4"/><text x="188" y="58" text-anchor="middle">Problem</text><text x="188" y="75" text-anchor="middle">analysis</text>
+<rect class="box" x="260" y="30" width="108" height="70" rx="4"/><text x="314" y="58" text-anchor="middle">Identify and</text><text x="314" y="75" text-anchor="middle">evaluate options</text>
+<rect class="box" x="386" y="30" width="108" height="70" rx="4"/><text x="440" y="58" text-anchor="middle">Select and</text><text x="440" y="75" text-anchor="middle">justify</text>
+<rect class="box" x="512" y="30" width="108" height="70" rx="4"/><text x="566" y="66" text-anchor="middle">Implementation</text>
+<rect class="box" x="638" y="30" width="108" height="70" rx="4"/><text x="692" y="66" text-anchor="middle">Review</text></g>
+<g class="ln"><line x1="116" y1="65" x2="132" y2="65" marker-end="url(#b1)"/><line x1="242" y1="65" x2="258" y2="65" marker-end="url(#b1)"/><line x1="368" y1="65" x2="384" y2="65" marker-end="url(#b1)"/><line x1="494" y1="65" x2="510" y2="65" marker-end="url(#b1)"/><line x1="620" y1="65" x2="636" y2="65" marker-end="url(#b1)"/></g>
+<polyline class="acl" points="692,102 692,140 62,140 62,102" marker-end="url(#b2)"/>
+<text class="s" x="377" y="160" text-anchor="middle">if the review shows the problem is not solved, return to the start</text>
+<text class="s" x="188" y="20" text-anchor="middle">analysis covers functional and non-functional requirements</text>
+</svg>

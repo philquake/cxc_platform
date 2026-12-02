@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-label="Cycle diagram: Fetch, then Decode, then Execute, then back to Fetch, with the register transfers that happen at each stage."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.s{font-size:11px;fill:#5c6e82}.b{font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#f0b429}.acl{fill:none;stroke:#b8860b;stroke-width:2}.ln{fill:none;stroke:#365c81;stroke-width:1.5}.grid{stroke:#d3dde5;stroke-width:1}.bar{fill:#5b8db3}</style>
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0b429"/></marker></defs>
+<rect class="hi" x="30" y="30" width="200" height="110" rx="6"/><text class="b" x="130" y="56" text-anchor="middle">1 Fetch</text>
+<text class="m" x="44" y="80">MAR ← PC</text><text class="m" x="44" y="98">MDR ← M[MAR]</text><text class="m" x="44" y="116">PC ← PC + 1</text><text class="m" x="44" y="134">IR ← MDR</text>
+<rect class="box" x="280" y="30" width="200" height="110" rx="6"/><text class="b" x="380" y="56" text-anchor="middle">2 Decode</text>
+<text class="s" x="380" y="84" text-anchor="middle">Control unit splits IR into</text><text class="s" x="380" y="100" text-anchor="middle">opcode (what to do) and</text><text class="s" x="380" y="116" text-anchor="middle">operand (which address)</text>
+<rect class="box" x="530" y="30" width="200" height="110" rx="6"/><text class="b" x="630" y="56" text-anchor="middle">3 Execute</text>
+<text class="m" x="544" y="84">MAR ← operand</text><text class="m" x="544" y="102">MDR ← M[MAR]</text><text class="m" x="544" y="120">ACC ← ACC op MDR</text>
+<line class="acl" x1="230" y1="85" x2="278" y2="85" marker-end="url(#a2)"/><line class="acl" x1="480" y1="85" x2="528" y2="85" marker-end="url(#a2)"/>
+<polyline class="acl" points="630,142 630,200 130,200 130,144" marker-end="url(#a2)"/>
+<text class="s" x="380" y="220" text-anchor="middle">repeat until the program halts</text>
+</svg>

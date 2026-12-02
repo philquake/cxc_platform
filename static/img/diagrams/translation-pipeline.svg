@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-label="Translation pipeline in ten steps: source code, preprocessor, lexical analysis, syntax analysis, semantic analysis, intermediate code, code optimisation, code generation, linker, executable. A note says an interpreter runs the program line by line instead."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.s{font-size:11px;fill:#5c6e82}.b{font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#f0b429}.acl{fill:none;stroke:#b8860b;stroke-width:2}.ln{fill:none;stroke:#365c81;stroke-width:1.5}.grid{stroke:#d3dde5;stroke-width:1}.bar{fill:#5b8db3}</style>
+<defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#365c81"/></marker></defs>
+<g class="b" style="font-size:12px">
+<rect class="hi" x="8" y="30" width="128" height="52" rx="4"/><text x="72" y="52" text-anchor="middle">Source code</text><text class="s" x="72" y="68" text-anchor="middle">prog.c</text>
+<rect class="box" x="158" y="30" width="128" height="52" rx="4"/><text x="222" y="60" text-anchor="middle">Preprocessor</text>
+<rect class="box" x="308" y="30" width="128" height="52" rx="4"/><text x="372" y="52" text-anchor="middle">Lexical</text><text x="372" y="68" text-anchor="middle">analysis</text>
+<rect class="box" x="458" y="30" width="128" height="52" rx="4"/><text x="522" y="52" text-anchor="middle">Syntax</text><text x="522" y="68" text-anchor="middle">analysis</text>
+<rect class="box" x="608" y="30" width="128" height="52" rx="4"/><text x="672" y="52" text-anchor="middle">Semantic</text><text x="672" y="68" text-anchor="middle">analysis</text>
+<rect class="box" x="8" y="140" width="128" height="52" rx="4"/><text x="72" y="162" text-anchor="middle">Intermediate</text><text x="72" y="178" text-anchor="middle">code</text>
+<rect class="box" x="158" y="140" width="128" height="52" rx="4"/><text x="222" y="162" text-anchor="middle">Code</text><text x="222" y="178" text-anchor="middle">optimisation</text>
+<rect class="box" x="308" y="140" width="128" height="52" rx="4"/><text x="372" y="162" text-anchor="middle">Code</text><text x="372" y="178" text-anchor="middle">generation</text>
+<rect class="box" x="458" y="140" width="128" height="52" rx="4"/><text x="522" y="170" text-anchor="middle">Linker</text>
+<rect class="hi" x="608" y="140" width="128" height="52" rx="4"/><text x="672" y="162" text-anchor="middle">Executable</text><text class="s" x="672" y="178" text-anchor="middle">machine code</text></g>
+<g class="ln"><line x1="136" y1="56" x2="156" y2="56" marker-end="url(#d1)"/><line x1="286" y1="56" x2="306" y2="56" marker-end="url(#d1)"/><line x1="436" y1="56" x2="456" y2="56" marker-end="url(#d1)"/><line x1="586" y1="56" x2="606" y2="56" marker-end="url(#d1)"/>
+<polyline points="672,82 672,111 72,111 72,138" marker-end="url(#d1)"/>
+<line x1="136" y1="166" x2="156" y2="166" marker-end="url(#d1)"/><line x1="286" y1="166" x2="306" y2="166" marker-end="url(#d1)"/><line x1="436" y1="166" x2="456" y2="166" marker-end="url(#d1)"/><line x1="586" y1="166" x2="606" y2="166" marker-end="url(#d1)"/></g>
+<text class="s" x="372" y="106" text-anchor="middle">front end: checks the program</text>
+<text class="s" x="372" y="130" text-anchor="middle" style="display:none"></text>
+<text class="s" x="522" y="210" text-anchor="middle">library code joins here</text>
+<text class="s" x="372" y="240" text-anchor="middle">An interpreter skips most of this: it reads, translates and runs one statement at a time.</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-label="Array marks of five integers at indexes 0 to 4 holding 12, 7, 9, 15, 6, followed by a dashed cell at index 5 outside the array."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.s{font-size:11px;fill:#5c6e82}.b{font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#f0b429}.acl{fill:none;stroke:#b8860b;stroke-width:2}.ln{fill:none;stroke:#365c81;stroke-width:1.5}.grid{stroke:#d3dde5;stroke-width:1}.bar{fill:#5b8db3}</style>
+<text class="m b" x="10" y="30">int marks[5] = {12, 7, 9, 15, 6};</text>
+<g class="m" text-anchor="middle">
+<rect class="hi" x="40" y="60" width="100" height="56"/><text x="90" y="95" font-size="18">12</text>
+<rect class="hi" x="140" y="60" width="100" height="56"/><text x="190" y="95" font-size="18">7</text>
+<rect class="hi" x="240" y="60" width="100" height="56"/><text x="290" y="95" font-size="18">9</text>
+<rect class="hi" x="340" y="60" width="100" height="56"/><text x="390" y="95" font-size="18">15</text>
+<rect class="hi" x="440" y="60" width="100" height="56"/><text x="490" y="95" font-size="18">6</text>
+<rect x="540" y="60" width="100" height="56" style="fill:none;stroke:#a65a12;stroke-width:2;stroke-dasharray:6 4"/><text x="590" y="95" font-size="14" style="fill:#a65a12">???</text></g>
+<g class="s" text-anchor="middle"><text x="90" y="136">marks[0]</text><text x="190" y="136">marks[1]</text><text x="290" y="136">marks[2]</text><text x="390" y="136">marks[3]</text><text x="490" y="136">marks[4]</text><text x="590" y="136" style="fill:#a65a12">marks[5]</text></g>
+<text class="s" x="40" y="165">Valid indexes run 0 to 4. The array has 5 cells, so the last index is size − 1.</text>
+<text class="s" x="40" y="184" style="fill:#a65a12">A loop written i &lt;= 5 reads marks[5], which belongs to something else.</text>
+</svg>

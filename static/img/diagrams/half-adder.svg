@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-label="Half adder: inputs A and B each feed an XOR gate producing Sum and an AND gate producing Carry. Truth table alongside."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.s{font-size:11px;fill:#5c6e82}.b{font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#f0b429}.acl{fill:none;stroke:#b8860b;stroke-width:2}.ln{fill:none;stroke:#365c81;stroke-width:1.5}.grid{stroke:#d3dde5;stroke-width:1}.bar{fill:#5b8db3}</style>
+<text class="m b" x="8" y="64">A</text><text class="m b" x="8" y="144">B</text>
+<polyline class="ln" points="30,60 100,60 100,150 150,150"/><polyline class="ln" points="100,60 100,50 150,50" style="display:none"/><polyline class="ln" points="100,60 112,60 112,50 150,50" style="display:none"/>
+<polyline class="ln" points="100,60 100,52 150,52"/><circle cx="100" cy="60" r="3" fill="#365c81"/>
+<polyline class="ln" points="30,140 124,140 124,72 150,72"/><polyline class="ln" points="124,140 124,172 150,172"/><circle cx="124" cy="140" r="3" fill="#365c81"/>
+<rect class="hi" x="150" y="40" width="90" height="42" rx="4"/><text class="m b" x="195" y="66" text-anchor="middle">XOR</text>
+<rect class="hi" x="150" y="140" width="90" height="42" rx="4"/><text class="m b" x="195" y="166" text-anchor="middle">AND</text>
+<line class="ln" x1="240" y1="61" x2="300" y2="61"/><line class="ln" x1="240" y1="161" x2="300" y2="161"/>
+<text class="m b" x="308" y="65">Sum</text><text class="m b" x="308" y="165">Carry</text>
+<text class="s" x="30" y="205">A and B each feed both gates.</text>
+<g transform="translate(470 20)"><text class="s b" x="0" y="0">TRUTH TABLE</text>
+<g class="m"><text x="0" y="28">A</text><text x="50" y="28">B</text><text x="110" y="28">Carry</text><text x="190" y="28">Sum</text><text x="250" y="28">A+B</text></g>
+<line class="grid" x1="0" y1="36" x2="290" y2="36"/>
+<g class="m"><text x="0" y="62">0</text><text x="50" y="62">0</text><text x="110" y="62">0</text><text x="190" y="62">0</text><text x="250" y="62">00</text>
+<text x="0" y="92">0</text><text x="50" y="92">1</text><text x="110" y="92">0</text><text x="190" y="92">1</text><text x="250" y="92">01</text>
+<text x="0" y="122">1</text><text x="50" y="122">0</text><text x="110" y="122">0</text><text x="190" y="122">1</text><text x="250" y="122">01</text>
+<text x="0" y="152">1</text><text x="50" y="152">1</text><text x="110" y="152" style="fill:#7a5a00;font-weight:700">1</text><text x="190" y="152">0</text><text x="250" y="152" style="fill:#7a5a00;font-weight:700">10</text></g></g>
+</svg>

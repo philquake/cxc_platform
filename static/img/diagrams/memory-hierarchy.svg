@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-label="Memory hierarchy pyramid from registers at the top to hard disk at the bottom, with typical size and access time for each level."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.s{font-size:11px;fill:#5c6e82}.b{font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#f0b429}.acl{fill:none;stroke:#b8860b;stroke-width:2}.ln{fill:none;stroke:#365c81;stroke-width:1.5}.grid{stroke:#d3dde5;stroke-width:1}.bar{fill:#5b8db3}</style>
+<text class="s b" x="20" y="18">LEVEL</text><text class="s b" x="470" y="18">TYPICAL SIZE</text><text class="s b" x="620" y="18">ACCESS TIME</text>
+<path d="M180 40 L240 40 L228 82 L192 82 Z" class="hi" stroke="#5b8db3"/>
+<path d="M192 86 L228 86 L250 128 L170 128 Z" class="hi" stroke="#5b8db3"/>
+<path d="M170 132 L250 132 L272 174 L148 174 Z" class="box"/>
+<path d="M148 178 L272 178 L296 220 L124 220 Z" class="box"/>
+<path d="M124 224 L296 224 L322 266 L98 266 Z" class="box"/>
+<path d="M98 270 L322 270 L350 312 L70 312 Z" class="box"/>
+<g><text x="360" y="67">Registers</text><text x="360" y="113">L1 cache</text><text x="360" y="159">L2 / L3 cache</text><text x="360" y="205">Main memory (RAM)</text><text x="360" y="251">Solid-state drive</text><text x="360" y="297">Hard disk</text></g>
+<g class="m"><text x="470" y="67">bytes</text><text x="470" y="113">tens of KB</text><text x="470" y="159">MB</text><text x="470" y="205">GB</text><text x="470" y="251">100s of GB</text><text x="470" y="297">TB</text>
+<text x="620" y="67">&lt; 1 ns</text><text x="620" y="113">~1 ns</text><text x="620" y="159">3–10 ns</text><text x="620" y="205">~100 ns</text><text x="620" y="251">~100 µs</text><text x="620" y="297">~10 ms</text></g>
+<g class="grid"><line x1="355" y1="76" x2="740" y2="76"/><line x1="355" y1="122" x2="740" y2="122"/><line x1="355" y1="168" x2="740" y2="168"/><line x1="355" y1="214" x2="740" y2="214"/><line x1="355" y1="260" x2="740" y2="260"/></g>
+</svg>

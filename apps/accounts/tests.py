@@ -12,6 +12,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from .models import Profile
+from .views import _signup_cap_reached
 
 
 class AccountFlowTests(TestCase):
@@ -489,6 +490,16 @@ class SignupCapAndUnsubscribeTests(TestCase):
 		self.assertContains(response, "a lot of signups")
 		self.assertFalse(get_user_model().objects.filter(username="second").exists())
 		self.assertEqual(len(mail.outbox), 1)
+
+	def test_signup_cap_count_outlives_the_default_cache_timeout(self):
+		cache.clear()
+		hour = timezone.now().replace(minute=0, second=0, microsecond=0)
+		with mock.patch("apps.accounts.views.SIGNUPS_PER_HOUR", 1), mock.patch("django.utils.timezone.now", return_value=hour):
+			with mock.patch("time.time", return_value=hour.timestamp()):
+				self.assertFalse(_signup_cap_reached())
+			# Ten minutes on by the cache's clock: past the 300s default, still inside the hour.
+			with mock.patch("django.core.cache.backends.db.tz_now", return_value=hour + timedelta(minutes=10)):
+				self.assertTrue(_signup_cap_reached())
 
 	def test_a_broken_unsubscribe_link_changes_nothing(self):
 		user = get_user_model().objects.create_user(username="student", password="A-strong-password-123")

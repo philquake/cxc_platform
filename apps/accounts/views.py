@@ -52,8 +52,10 @@ SIGNUPS_PER_HOUR = 100  # sitewide, so a script can't burn the mail quota that p
 def _signup_cap_reached():
 	"""Counts this signup against the hour's allowance; True once it is used up."""
 	key = f"signups:{timezone.now():%Y%m%d%H}"
-	cache.add(key, 0, 3600)
-	return cache.incr(key) > SIGNUPS_PER_HOUR
+	# Not cache.incr: on DatabaseCache it re-saves the key with the 300s default timeout.
+	count = cache.get(key, 0) + 1
+	cache.set(key, count, 3600)
+	return count > SIGNUPS_PER_HOUR
 
 
 STUDY_LOG_WEEKS = 12

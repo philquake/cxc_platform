@@ -374,6 +374,13 @@ body:has(.lesson-bar) { padding-bottom: 72px; }
 
 .practice-item:hover { border-color: var(--color-navy); color: var(--color-text); }
 .practice-icon { display: grid; place-items: center; width: 40px; height: 40px; color: var(--color-on-accent); background: var(--color-accent); border-radius: 10px; font-size: 20px; font-weight: 800; }
+.practice-icon--easy, .practice-icon--medium, .practice-icon--hard { display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 10px; }
+.practice-icon--easy { color: var(--color-reef); background: var(--color-reef-bg); }
+.practice-icon--hard { color: var(--color-incorrect); background: var(--color-incorrect-bg); }
+.practice-icon i { width: 5px; height: 8px; background: currentColor; border-radius: 2px; opacity: 0.25; }
+.practice-icon i:nth-child(2) { height: 14px; }
+.practice-icon i:nth-child(3) { height: 20px; }
+.practice-icon--easy i:first-child, .practice-icon--medium i:nth-child(-n+2), .practice-icon--hard i { opacity: 1; }
 .practice-text strong { display: block; color: var(--color-white); font-size: 1.0625rem; }
 .practice-text small { color: var(--color-text-muted); font-size: 14px; }
 .practice-go { color: var(--color-navy); font-size: 16px; font-weight: 700; }

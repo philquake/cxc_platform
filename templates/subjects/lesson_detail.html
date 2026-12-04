@@ -24,7 +24,7 @@
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/subjects.css' %}?v=9.4">
 <link rel="stylesheet" href="{% static 'css/quizzes.css' %}?v=1.1">
-<link rel="stylesheet" href="{% static 'css/learn.css' %}?v=1.6">
+<link rel="stylesheet" href="{% static 'css/learn.css' %}?v=1.7">
 {% endblock %}
 
 {% block content %}
@@ -67,9 +67,10 @@
             <div class="practice-list">
                 {% for quiz in quizzes %}
                 <a class="practice-item" href="{% url 'quizzes:detail' quiz.id %}">
-                    <span class="practice-icon" aria-hidden="true">?</span>
+                    <span class="practice-icon{% if quiz.difficulty %} practice-icon--{{ quiz.difficulty }}{% endif %}" aria-hidden="true">{% if quiz.difficulty %}<i></i><i></i><i></i>{% else %}?{% endif %}</span>
                     <span class="practice-text">
                         <strong>{{ quiz.title }}</strong>
+                        {% if quiz.difficulty %}<span class="sr-only">Difficulty: {{ quiz.get_difficulty_display }}.</span>{% endif %}
                         <small>{{ quiz.question_count }} questions{% if quiz.latest_attempt %}. Last score {{ quiz.latest_attempt.percentage }}%{% endif %}</small>
                     </span>
                     <span class="practice-go">{% if quiz.latest_attempt %}Try again{% else %}Start{% endif %}</span>

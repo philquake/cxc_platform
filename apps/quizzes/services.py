@@ -68,7 +68,7 @@ def generate_mock_exam(subject, question_count, time_limit_minutes, topics=None)
 
 FORMATS_BY_DIFFICULTY = {
     "easy": {Question.FORMAT_MULTIPLE_CHOICE},
-    "medium": {Question.FORMAT_TRUE_FALSE, Question.FORMAT_MULTIPLE_CHOICE, Question.FORMAT_SHORT_ANSWER},
+    "medium": {Question.FORMAT_TRUE_FALSE, Question.FORMAT_MULTIPLE_CHOICE, Question.FORMAT_SHORT_ANSWER, Question.FORMAT_MATCHING},
     "hard": {Question.FORMAT_WORDED},
 }
 DEFAULT_COUNTS = {"easy": 8, "medium": 8, "hard": 4}

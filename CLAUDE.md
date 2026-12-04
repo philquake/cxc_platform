@@ -49,7 +49,7 @@ python manage.py send_study_reminders   # daily Render cron job, evening Jamaica
 ## Layout
 
 ```
-config/            settings, root urls, wsgi/asgi
+config/            settings, root urls, wsgi/asgi, `admin_site.py` (groups the admin menu)
 apps/
   core/            home, search, terms/privacy, /tools/ (binary converter), ads.txt, Cloudinary storage (no models)
   accounts/        signup/login/logout, account edit, password reset/change, Profile model + admin inline, `auth_extras` templatetags
@@ -57,7 +57,7 @@ apps/
   lessons/         Lesson (CKEditor5 content), LessonImage, `optimize_images` template filter
   questions/       Question (5 formats), Answer
   quizzes/         Quiz (practice or mock), QuizQuestion, mock exam generator service
-  progress/        XP, streaks, attempts, flashcards (SM-2), mistake bank, study plans, analytics, pathways, `admin_dashboard` templatetag (admin index stats)
+  progress/        XP, streaks, attempts, flashcards (SM-2), mistake bank, study plans, analytics, pathways, `admin_dashboard` templatetag (admin index to-dos, stats and content map)
 templates/         base.html, 404/500 + per-app folders (accounts, admin, core, legal, progress, quizzes, subjects)
 static/css|js|admin/css|admin/js
 ```
@@ -120,7 +120,7 @@ static/css|js|admin/css|admin/js
 - Auth templates (`templates/accounts/*.html`) are standalone pages using `auth.css`, not `base.html`.
 - 404 page (`templates/404.html`, `static/css/not_found.css`) has search plus subject/home links and no ads; it only renders with `DEBUG=False`. `500.html` is standalone with inline styles.
 - Legal pages (`templates/legal/`): the privacy policy discloses Google AdSense cookies and opt-outs (section 5) and says the site is not directed at under-13s. Terms of Use are adapted from the General Legal (CC0) template: Jamaican law, liability capped at fees paid in the prior 12 months or US$50, no arbitration or US state clauses. Bump the "Last updated" date when either changes, and keep them consistent with what the site actually does (ads, cookies, data).
-- Admin customisation matters: dashboard on the admin index (`templates/admin/index.html`, gated per view permission, with an "Awaiting marking" count), question analytics and filters (subject-scoped topic/lesson, pathway, usage, content gaps, response quality), CSV import/export, the marking queue (QuizAnswer admin; no add page), the Lesson "Generate Easy/Medium/Hard quizzes" action, Lesson "Activate/Deactivate selected lessons" actions (need change permission), topic/lesson filtering by subject on the quiz and question forms (`static/admin/js/quiz_admin.js`, options tagged by `quizzes.admin.tag_subjects`), lesson image picker (`static/admin/js/lesson_media.js`).
+- Admin customisation matters: dashboard on the admin index (`templates/admin/index.html`, gated per view permission): a to-do row (awaiting marking, unresolved question reports, choice questions with no correct answer), quick actions, stats, attempts chart, flagged questions, a per-subject content map (each lesson's Easy/Medium/Hard bank, "off" under `MIN_DRAW`, "thin" under the level's draw size, average score, open issues; a fixed number of queries for the whole site) and recent attempts. Django's app index pages extend the same template and only list models (`app_label` branch). The menu is grouped Review/Content/Students/System by `config/admin_site.py` (unlisted models land in System, folded until clicked, filtered or active); phones get it as "All admin pages" on the dashboard because Django hides the sidebar there. A question is only flagged (below 20% or above 95% correct) from `MIN_FLAG_RESPONSES` (10) marked answers, in the dashboard, the question list column and its filter alike (`apps/questions/admin.py`). Also: question analytics and filters (subject-scoped topic/lesson, pathway, usage, content gaps, response quality), CSV import/export, the marking queue (QuizAnswer admin; no add page; each row is drawn as a card by the "Marking cards" CSS in `shadcn.css`, keyed on the `list_display` method names, and `?marking=pending` lists oldest first), the Lesson "Generate Easy/Medium/Hard quizzes" action, Lesson "Activate/Deactivate selected lessons" actions (need change permission), topic/lesson filtering by subject on the quiz and question forms (`static/admin/js/quiz_admin.js`, options tagged by `quizzes.admin.tag_subjects`), lesson image picker (`static/admin/js/lesson_media.js`).
 
 ## Deployment gotchas
 

@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from apps.accounts.models import Profile
 from apps.lessons.models import Lesson
-from apps.questions.models import Answer, Question
+from apps.questions.models import Answer, Question, QuestionReport
 from apps.quizzes.models import Quiz, QuizQuestion
 from apps.subjects.models import Subject, Topic
 
@@ -954,7 +954,13 @@ class AdminDashboardTests(TestCase):
 		)
 		QuizAnswer.objects.create(attempt=attempt, question=self.hard, is_correct=False, marks_awarded=0)
 
+	def answer_hard_wrongly(self, times):
+		attempt = QuizAttempt.objects.get()
+		for _ in range(times):
+			QuizAnswer.objects.create(attempt=attempt, question=self.hard, is_correct=False, marks_awarded=0)
+
 	def test_dashboard_shows_stats_flags_and_recent_attempts(self):
+		self.answer_hard_wrongly(9)
 		self.client.force_login(self.admin_user)
 
 		response = self.client.get(reverse("admin:index"))
@@ -963,12 +969,13 @@ class AdminDashboardTests(TestCase):
 		self.assertContains(response, "Active questions")
 		self.assertContains(response, "1 flagged for review")
 		self.assertContains(response, "Too hard question")
-		self.assertContains(response, "Missing answer question")
-		self.assertContains(response, "No answer")
+		self.assertContains(response, "Broken questions")
+		self.assertContains(response, "?gap=answer&amp;is_active__exact=1")
 		self.assertContains(response, "0% average score")
 		self.assertContains(response, reverse("admin:progress_quizattempt_change", args=[QuizAttempt.objects.get().pk]))
-		self.assertContains(response, 'id="recent-actions-module"')
+		self.assertNotContains(response, 'id="recent-actions-module"')
 		self.assertContains(response, 'id="nav-sidebar"')
+		self.assertContains(response, "All admin pages")
 
 	def test_dashboard_hides_data_without_view_permissions(self):
 		staff = get_user_model().objects.create_user(username="staff", is_staff=True)
@@ -979,6 +986,8 @@ class AdminDashboardTests(TestCase):
 		self.assertEqual(response.status_code, 200)
 		self.assertNotContains(response, "Too hard question")
 		self.assertNotContains(response, "stat-card")
+		self.assertNotContains(response, "todo-card")
+		self.assertNotContains(response, "Content map")
 		self.assertNotContains(response, "Recent quiz attempts")
 
 	def test_true_false_marked_by_expected_answer_is_not_flagged(self):
@@ -990,7 +999,52 @@ class AdminDashboardTests(TestCase):
 
 		response = self.client.get(reverse("admin:index"))
 
-		self.assertNotContains(response, "Sky is blue question")
+		self.assertEqual(response.context["dash"]["todo"][-1]["value"], 1)  # only the unanswerable one is broken
+
+	def test_questions_with_too_few_answers_are_not_flagged(self):
+		self.answer_hard_wrongly(8)  # nine in all
+		self.client.force_login(self.admin_user)
+
+		response = self.client.get(reverse("admin:index"))
+
+		self.assertContains(response, "0 flagged for review")
+		flagged = self.client.get(reverse("admin:questions_question_changelist") + "?quality=flagged")
+		self.assertEqual(list(flagged.context["cl"].result_list), [])
+
+	def test_content_map_shows_bank_depth_reports_and_marking(self):
+		lesson = self.hard.lesson
+		for n in range(3):
+			question = Question.objects.create(
+				subject=lesson.subject, topic=self.hard.topic, lesson=lesson, text=f"Explain {n}",
+				format=Question.FORMAT_WORDED, expected_answer="x", difficulty="hard",
+			)
+		QuizAnswer.objects.create(attempt=QuizAttempt.objects.get(), question=question)
+		QuestionReport.objects.create(user=self.admin_user, question=question)
+		self.client.force_login(self.admin_user)
+
+		response = self.client.get(reverse("admin:index"))
+
+		row = response.context["dash"]["content_map"]["subjects"][0]["units"][1]["lessons"][0]
+		self.assertEqual([(level["count"], level["note"]) for level in row["levels"]], [(0, "off"), (2, "off"), (3, "thin")])
+		self.assertEqual([issue["text"] for issue in row["issues"]], ["1 broken", "1 reported", "1 to mark"])
+		self.assertEqual(row["score"], "0%")
+		self.assertEqual([item["value"] for item in response.context["dash"]["todo"]], [1, 1, 1])
+		for link in [level["url"] for level in row["levels"]] + [issue["url"] for issue in row["issues"]]:
+			self.assertEqual(self.client.get(link).status_code, 200, link)
+
+	def test_menu_is_grouped_and_app_pages_still_list_models(self):
+		self.client.force_login(self.admin_user)
+
+		response = self.client.get(reverse("admin:index"))
+
+		groups = {app["name"]: [str(m["name"]) for m in app["models"]] for app in response.context["app_list"]}
+		self.assertEqual(list(groups), ["Review", "Content", "Students", "System"])
+		self.assertEqual(groups["Review"], ["Marking", "Student reports"])
+		self.assertIn("Flagged questions", groups["Content"])
+		self.assertIn("Groups", groups["System"])
+		app_page = self.client.get(reverse("admin:app_list", args=["questions"]))
+		self.assertContains(app_page, reverse("admin:questions_question_add"))
+		self.assertNotContains(app_page, "todo-card")
 
 	def test_quiz_change_form_loads_quiz_admin_script(self):
 		self.client.force_login(self.admin_user)
@@ -1170,9 +1224,20 @@ class QuizXPPolicyTests(TestCase):
 		answer = QuizAnswer.objects.get(question=worded)
 		self.client.force_login(get_user_model().objects.create_superuser("teacher", "t@example.com", "pw"))
 		url = reverse("admin:progress_quizanswer_changelist") + "?marking=pending"
+		newer = QuizAnswer.objects.create(
+			attempt=QuizAttempt.objects.create(user=self.user, quiz=self.quiz, completed_at=timezone.now()),
+			question=worded, selected_text="Newer",
+		)
+		QuizAttempt.objects.filter(pk=answer.attempt_id).update(completed_at=timezone.now() - timezone.timedelta(days=3))
+		Question.objects.filter(pk=worded.pk).update(mark_scheme="Names <power>\nand loss")
 		response = self.client.get(url)
+		self.assertContains(response, "Names &lt;power&gt;<br>and loss")  # line breaks kept, markup escaped
 		self.assertContains(response, "Loses data without power")
-		self.assertEqual(list(response.context["cl"].result_list), [answer])
+		self.assertContains(response, "waiting 3\xa0days")
+		self.assertContains(response, "(4 marks)")
+		self.assertContains(response, 'aria-label="Marks awarded"')
+		self.assertEqual(list(response.context["cl"].result_list), [answer, newer])  # oldest first
+		newer.attempt.delete()
 		response = self.client.post(url, {
 			"form-TOTAL_FORMS": "1", "form-INITIAL_FORMS": "1",
 			"form-0-id": answer.id, "form-0-marks_awarded": "3", "form-0-feedback": "Good", "_save": "Save",

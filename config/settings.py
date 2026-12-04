@@ -36,7 +36,7 @@ if not DEBUG:
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
+    'config.admin_site.CompileAdminConfig',  # django.contrib.admin with a grouped menu
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',

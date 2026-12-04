@@ -35,6 +35,27 @@ class QuestionAdminForm(forms.ModelForm):
         tag_subjects(self)
 
 
+# Fewer answers than this prove nothing: one response would read as 0% or 100%.
+MIN_FLAG_RESPONSES = 10
+
+
+def flagged_by_accuracy(queryset, total, correct, side="both"):
+    """Questions with enough answers and an accuracy below 20% ("low") or above 95% ("high")."""
+    low = Q(**{f"{correct}__lt": F(total) * 0.2})
+    high = Q(**{f"{correct}__gt": F(total) * 0.95})
+    return queryset.filter({"low": low, "high": high, "both": low | high}[side], **{f"{total}__gte": MIN_FLAG_RESPONSES})
+
+
+def without_correct_answer(queryset):
+    """Choice questions that nobody can get right."""
+    return queryset.filter(
+        format__in=[Question.FORMAT_MULTIPLE_CHOICE, Question.FORMAT_TRUE_FALSE]
+    ).exclude(Exists(Answer.objects.filter(question=OuterRef("pk"), is_correct=True))).exclude(
+        # True/false without answer rows is marked against expected_answer, so that counts as set.
+        format=Question.FORMAT_TRUE_FALSE, expected_answer__gt="",
+    )
+
+
 class TopicFilter(admin.SimpleListFilter):
     """Topics of the subject chosen in the subject filter, or every topic with its subject code."""
     title = "topic"
@@ -104,13 +125,19 @@ class ContentFilter(admin.SimpleListFilter):
     parameter_name = "gap"
 
     def lookups(self, request, model_admin):
-        return [("explanation", "Missing explanation"), ("mark_scheme", "Worded without mark scheme")]
+        return [
+            ("explanation", "Missing explanation"),
+            ("mark_scheme", "Worded without mark scheme"),
+            ("answer", "No correct answer"),
+        ]
 
     def queryset(self, request, queryset):
         if self.value() == "explanation":
             return queryset.filter(explanation="")
         if self.value() == "mark_scheme":
             return queryset.filter(format=Question.FORMAT_WORDED, mark_scheme="")
+        if self.value() == "answer":
+            return without_correct_answer(queryset)
         return queryset
 
 
@@ -120,13 +147,17 @@ class QualityFilter(admin.SimpleListFilter):
     parameter_name = "quality"
 
     def lookups(self, request, model_admin):
-        return [("low", "Below 20% correct"), ("high", "Above 95% correct"), ("none", "No responses")]
+        return [
+            ("flagged", "Flagged (either way)"),
+            ("low", "Below 20% correct"),
+            ("high", "Above 95% correct"),
+            ("none", "No responses"),
+        ]
 
     def queryset(self, request, queryset):
-        if self.value() == "low":
-            return queryset.filter(response_count__gt=0, correct_response_count__lt=F("response_count") * 0.2)
-        if self.value() == "high":
-            return queryset.filter(response_count__gt=0, correct_response_count__gt=F("response_count") * 0.95)
+        if self.value() in ("flagged", "low", "high"):
+            side = "both" if self.value() == "flagged" else self.value()
+            return flagged_by_accuracy(queryset, "response_count", "correct_response_count", side)
         if self.value() == "none":
             return queryset.filter(response_count=0)
         return queryset
@@ -268,6 +299,8 @@ class QuestionAdmin(ImportAdminMixin, admin.ModelAdmin):
         total, correct = obj.response_count, obj.correct_response_count
         if not total:
             return "No response data"
+        if total < MIN_FLAG_RESPONSES:
+            return f"Under {MIN_FLAG_RESPONSES} responses"
         percentage = correct * 100 / total
         if percentage < 20:
             return "Review: below 20% correct"

@@ -436,15 +436,15 @@ class LessonQuizGeneratorTests(TestCase):
 		self.make("easy", Question.FORMAT_TRUE_FALSE, 3)  # wrong format for easy
 		self.make("medium", Question.FORMAT_TRUE_FALSE, 2)
 		self.make("medium", Question.FORMAT_SHORT_ANSWER, 2)
-		self.make("medium", Question.FORMAT_MATCHING, 2)  # not allowed in medium
+		self.make("medium", Question.FORMAT_MATCHING, 2)  # allowed in medium
 		self.make("hard", Question.FORMAT_WORDED, 3)
 		self.make("hard", Question.FORMAT_MULTIPLE_CHOICE, 2)  # not allowed in hard
-		quizzes, shortages = generate_lesson_quizzes(self.topic, self.lesson, {"easy": 3, "medium": 4, "hard": 3})
+		quizzes, shortages = generate_lesson_quizzes(self.topic, self.lesson, {"easy": 3, "medium": 6, "hard": 3})
 		by_difficulty = {quiz.difficulty: quiz for quiz in quizzes}
 		self.assertEqual(shortages, [])
 		self.assertEqual(set(self.drawn(by_difficulty["easy"])), set(easy))
 		self.assertTrue(all(quiz.auto_draw for quiz in quizzes))
-		self.assertEqual(self.formats(by_difficulty["medium"]), {Question.FORMAT_TRUE_FALSE, Question.FORMAT_SHORT_ANSWER})
+		self.assertEqual(self.formats(by_difficulty["medium"]), {Question.FORMAT_TRUE_FALSE, Question.FORMAT_SHORT_ANSWER, Question.FORMAT_MATCHING})
 		self.assertEqual(self.formats(by_difficulty["hard"]), {Question.FORMAT_WORDED})
 		for quiz in quizzes:
 			self.assertFalse(quiz.is_active)

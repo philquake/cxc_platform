@@ -3,17 +3,45 @@
 
 {% block nav-sidebar %}{% include "admin/nav_sidebar.html" %}{% endblock %}
 
-{% block content_subtitle %}<p class="page-description">{% translate 'Overview of content health and student activity.' %}</p>{% endblock %}
+{% block content_subtitle %}{% if not app_label %}<p class="page-description">{% translate 'What needs you, then how things are going.' %}</p>{% endif %}{% endblock %}
 
 {% block content %}
+{% if app_label %}
+{# Django's app index page extends this template: it only lists that app's models. #}
+<div id="content-main" class="dash">
+  <div class="app-list">
+    {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+  </div>
+</div>
+{% else %}
 {% admin_dashboard as dash %}
 <div id="content-main" class="dash">
 
-  {% if dash.quick_actions %}
+  {% if dash.todo %}
+  <div class="todo-grid">
+    {% for item in dash.todo %}
+      <a class="card todo-card" href="{{ item.url }}">
+        <span class="todo-value">{{ item.value }}</span>
+        <span class="todo-text"><span class="todo-label">{{ item.label }}</span><span class="stat-hint">{{ item.hint }}</span></span>
+        {% if item.value %}<span class="badge badge-{{ item.tone }}">{% translate 'Open' %}</span>{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if dash.quick_actions or dash.new_actions %}
   <div class="quick-actions">
     {% for action in dash.quick_actions %}
       <a class="button{% if forloop.first %} default{% endif %}" href="{{ action.url }}">{{ action.label }}</a>
     {% endfor %}
+    {% if dash.new_actions %}
+    <details class="new-menu">
+      <summary class="button">{% translate '+ New' %} <span aria-hidden="true">▾</span></summary>
+      <ul>
+        {% for action in dash.new_actions %}<li><a href="{{ action.url }}">{{ action.label }}</a></li>{% endfor %}
+      </ul>
+    </details>
+    {% endif %}
   </div>
   {% endif %}
 
@@ -54,7 +82,7 @@
     <section class="card">
       <header class="card-header">
         <h2 class="card-title">{% translate 'Needs attention' %}</h2>
-        <p class="card-description">{% translate 'Questions outside the 20–95% accuracy band, or missing a correct answer.' %}</p>
+        <p class="card-description">{% blocktranslate with n=dash.min_responses %}Outside 20–95% accuracy after {{ n }} or more answers.{% endblocktranslate %}</p>
       </header>
       <div class="card-content">
         {% if dash.attention %}
@@ -75,38 +103,81 @@
       </div>
     </section>
     {% endif %}
+  </div>
 
-    {% if perms.progress.view_quizattempt %}
-    <section class="card card-span">
-      <header class="card-header">
-        <h2 class="card-title">{% translate 'Recent quiz attempts' %}</h2>
-      </header>
-      <div class="card-content flush">
-        {% if dash.recent_attempts %}
-        <table class="data-table">
-          <thead><tr><th scope="col">{% translate 'Student' %}</th><th scope="col">{% translate 'Quiz' %}</th><th scope="col" class="num">{% translate 'Score' %}</th><th scope="col" class="num">{% translate 'Completed' %}</th></tr></thead>
+  {% if dash.content_map %}
+  <section class="content-map" aria-labelledby="content-map-heading">
+    <h2 class="section-heading" id="content-map-heading">{% translate 'Content map' %}</h2>
+    <p class="card-description">{% blocktranslate with off=dash.content_map.min_draw easy=dash.content_map.sizes.easy medium=dash.content_map.sizes.medium hard=dash.content_map.sizes.hard %}Questions available to each quiz level. Off: under {{ off }}, so students are not offered it. Thin: fewer than one quiz draws ({{ easy }} easy, {{ medium }} medium, {{ hard }} hard).{% endblocktranslate %}</p>
+    {% for subject in dash.content_map.subjects %}
+    <details class="card map-subject">
+      <summary>
+        <strong>{{ subject.name }}</strong>
+        <span class="stat-hint">{{ subject.live }} live · {{ subject.drafts }} draft · {{ subject.off }} quiz level{{ subject.off|pluralize }} off</span>
+      </summary>
+      <div class="map-scroll">
+        <table class="data-table map-table">
+          <thead><tr><th scope="col">{% translate 'Lesson' %}</th><th scope="col">{% translate 'Easy' %}</th><th scope="col">{% translate 'Medium' %}</th><th scope="col">{% translate 'Hard' %}</th>{% if dash.content_map.show_scores %}<th scope="col" class="num">{% translate 'Avg score' %}</th>{% endif %}<th scope="col">{% translate 'Issues' %}</th></tr></thead>
+          {% for unit in subject.units.values %}
           <tbody>
-            {% for attempt in dash.recent_attempts %}
-              <tr>
-                <td>{{ attempt.user.get_username }}</td>
-                <td><a href="{% url 'admin:progress_quizattempt_change' attempt.pk %}">{{ attempt.quiz.title }}</a>{% if attempt.quiz.is_mock %} <span class="badge badge-secondary">{% translate 'Mock' %}</span>{% endif %}</td>
-                <td class="num">{{ attempt.score }}/{{ attempt.total_marks }}{% if attempt.awaiting_review %} (marking){% endif %}</td>
-                <td class="num">{{ attempt.completed_at|timesince }} {% translate 'ago' %}</td>
-              </tr>
+            <tr class="map-unit"><th scope="rowgroup" colspan="6">{% translate 'Unit' %} {{ unit.number }}{% if unit.title %}: {{ unit.title }}{% endif %}</th></tr>
+            {% for lesson in unit.lessons %}
+            <tr class="map-lesson">
+              <td class="map-name"><a href="{{ lesson.url }}">{{ lesson.number }}. {{ lesson.title }}</a>{% if lesson.draft %} <span class="badge badge-secondary">{% translate 'Draft' %}</span>{% endif %}</td>
+              {% for level in lesson.levels %}
+              <td data-label="{{ level.label }}"><a class="badge badge-{{ level.tone }}" href="{{ level.url }}">{{ level.count }}{% if level.note %} · {{ level.note }}{% endif %}</a></td>
+              {% endfor %}
+              {% if dash.content_map.show_scores %}<td class="num" data-label="{% translate 'Avg' %}">{{ lesson.score }}</td>{% endif %}
+              <td class="map-issues">{% for issue in lesson.issues %}<a class="badge badge-{{ issue.tone }}" href="{{ issue.url }}">{{ issue.text }}</a> {% endfor %}</td>
+            </tr>
             {% endfor %}
           </tbody>
+          {% endfor %}
         </table>
-        {% else %}
-          <p class="empty-state">{% translate 'No completed attempts yet.' %}</p>
-        {% endif %}
       </div>
-    </section>
-    {% endif %}
-  </div>
+    </details>
+    {% empty %}
+    <p class="empty-state">{% translate 'No lessons yet.' %}</p>
+    {% endfor %}
+  </section>
+  {% endif %}
 
-  <h2 class="section-heading">{% translate 'All content' %}</h2>
-  <div class="app-list">
-    {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
-  </div>
+  {% if perms.progress.view_quizattempt %}
+  <section class="card recent-card">
+    <header class="card-header">
+      <h2 class="card-title">{% translate 'Recent quiz attempts' %}</h2>
+    </header>
+    <div class="card-content flush">
+      {% if dash.recent_attempts %}
+      <table class="data-table">
+        <thead><tr><th scope="col">{% translate 'Student' %}</th><th scope="col">{% translate 'Quiz' %}</th><th scope="col" class="num">{% translate 'Score' %}</th><th scope="col" class="num">{% translate 'Completed' %}</th></tr></thead>
+        <tbody>
+          {% for attempt in dash.recent_attempts %}
+            <tr>
+              <td>{{ attempt.user.get_username }}</td>
+              <td><a href="{% url 'admin:progress_quizattempt_change' attempt.pk %}">{{ attempt.quiz.title }}</a>{% if attempt.quiz.is_mock %} <span class="badge badge-secondary">{% translate 'Mock' %}</span>{% endif %}</td>
+              <td class="num">{{ attempt.score }}/{{ attempt.total_marks }}{% if attempt.awaiting_review %} (marking){% endif %}</td>
+              <td class="num">{{ attempt.completed_at|timesince }} {% translate 'ago' %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="empty-state">{% translate 'No completed attempts yet.' %}</p>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  {# Django hides the sidebar on phones, so the full menu lives here at that width. #}
+  <details class="all-pages">
+    <summary class="button">{% translate 'All admin pages' %}</summary>
+    <div class="app-list">
+      {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+    </div>
+  </details>
 </div>
+{% endif %}
 {% endblock %}
+
+{% block sidebar %}{% endblock %}

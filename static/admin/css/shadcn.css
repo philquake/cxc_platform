@@ -593,6 +593,18 @@ ol.breadcrumbs li[aria-current="page"] {
   color: var(--foreground);
 }
 
+#nav-sidebar .app-system:not(:focus-within, :has([aria-current])) tbody {
+  display: none;
+}
+
+#nav-sidebar #nav-filter:not(:placeholder-shown) ~ .app-system tbody {
+  display: table-row-group;
+}
+
+#nav-sidebar .app-system caption a::after {
+  content: " \25B8";
+}
+
 /* ---------- Cards / modules ---------- */
 .module,
 .inline-group,
@@ -1426,39 +1438,130 @@ body.dashboard #content.colMS {
 }
 
 body.dashboard #content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 24px;
   width: auto;
   max-width: 1400px;
 }
 
-.dashboard #content > .titles-and-tools {
-  grid-column: 1 / -1;
-  margin-bottom: 0;
-}
-
-.dashboard #content > br.clear {
-  display: none;
-}
-
-.dashboard #content-main,
-.dashboard #content-related {
+.dashboard #content-main {
   float: none;
   width: auto;
   margin: 0;
 }
 
-.dashboard #content-related {
-  position: sticky;
-  top: 80px;
-  align-self: start;
-  background: transparent;
+.todo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
 }
 
-.dashboard #content-related .module {
-  margin: 0;
-  background: var(--card);
+a.todo-card,
+a.todo-card:link,
+a.todo-card:visited {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  color: var(--card-foreground);
+  text-decoration: none;
+}
+
+a.todo-card:hover {
+  border-color: var(--ring);
+  box-shadow: var(--shadow-sm);
+}
+
+.todo-value {
+  min-width: 36px;
+  font-size: 1.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.todo-text {
+  display: grid;
+  flex: 1;
+}
+
+.todo-label {
+  font-weight: 600;
+}
+
+.new-menu {
+  position: relative;
+}
+
+.new-menu summary,
+.all-pages > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.new-menu ul {
+  position: absolute;
+  z-index: 10;
+  min-width: 100%;
+  margin: 4px 0 0;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--popover);
+  box-shadow: var(--shadow-lg);
+}
+
+.new-menu li {
+  padding: 0;
+  list-style: none;
+}
+
+.new-menu li a {
+  display: block;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.content-map {
+  margin-bottom: 28px;
+}
+
+.content-map > .card-description {
+  margin: -6px 0 12px;
+}
+
+.map-subject {
+  margin-bottom: 12px;
+}
+
+.map-subject summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 14px 20px;
+  cursor: pointer;
+}
+
+.map-scroll {
+  overflow-x: auto;
+}
+
+#content .map-unit th {
+  background: var(--muted);
+  text-align: left;
+}
+
+.map-table .badge {
+  text-decoration: none;
+}
+
+.badge-success {
+  border-color: color-mix(in srgb, var(--success) 30%, transparent);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.all-pages {
+  display: none;
 }
 
 .quick-actions {
@@ -1517,8 +1620,8 @@ a.stat-card:hover {
   margin-bottom: 28px;
 }
 
-.card-span {
-  grid-column: 1 / -1;
+.recent-card {
+  margin-bottom: 28px;
 }
 
 .card-header {
@@ -1762,47 +1865,7 @@ a.stat-card:hover {
   white-space: nowrap;
 }
 
-#recent-actions-module h3 {
-  margin: 0;
-  padding: 12px 16px 4px;
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-#recent-actions-module > p {
-  padding: 8px 16px 16px;
-  color: var(--muted-foreground);
-}
-
-ul.actionlist {
-  margin: 0;
-  padding: 4px 16px 12px;
-}
-
-ul.actionlist li {
-  padding: 8px 0 8px 22px;
-  border-bottom: 1px solid var(--border);
-  background-position: 0 11px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-ul.actionlist li:last-child {
-  border-bottom: 0;
-}
-
 /* ---------- Responsive ---------- */
-@media (max-width: 1024px) {
-  body.dashboard #content {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .dashboard #content-related {
-    position: static;
-  }
-}
-
 @media (max-width: 767px) {
   #header {
     position: static;
@@ -1837,6 +1900,75 @@ ul.actionlist li:last-child {
 
   .dash .app-list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-actions .button,
+  .new-menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .all-pages {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .all-pages .app-list {
+    margin-top: 12px;
+  }
+
+  /* Content map rows become small cards: name, then the three levels and the score. */
+  .map-table thead {
+    display: none;
+  }
+
+  .map-table,
+  .map-table tbody,
+  .map-unit,
+  .map-unit th {
+    display: block;
+  }
+
+  .map-lesson {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #content .map-lesson td {
+    padding: 0;
+    border: 0;
+  }
+
+  .map-lesson .map-name,
+  .map-lesson .map-issues {
+    flex-basis: 100%;
+  }
+
+  .map-lesson .map-issues:empty {
+    display: none;
+  }
+
+  .map-lesson td[data-label]::before {
+    content: attr(data-label) " ";
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
   }
 
   #toolbar form #searchbar {

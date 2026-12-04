@@ -1293,11 +1293,6 @@ ul.toplinks li a:visited {
   box-sizing: border-box;
 }
 
-/* Django appends a cell that holds only the row's hidden id. */
-.model-quizanswer.change-list #result_list tbody td:has(> input[type="hidden"]:only-child) {
-  display: none;
-}
-
 /* Save stays in reach however long the queue is. */
 .model-quizanswer #changelist .changelist-footer {
   position: sticky;

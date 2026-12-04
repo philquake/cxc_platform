@@ -1207,6 +1207,104 @@ ul.toplinks li a:visited {
   color: var(--foreground);
 }
 
+/* ---------- Marking cards (QuizAnswer list) ---------- */
+.model-quizanswer.change-list #result_list,
+.model-quizanswer.change-list #result_list tbody {
+  display: block;
+  width: 100%;
+}
+
+.model-quizanswer.change-list #result_list thead {
+  display: none;
+}
+
+.model-quizanswer.change-list #result_list tbody tr {
+  display: grid;
+  grid-template-columns: 24px 96px minmax(0, 1fr);
+  gap: 8px 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.model-quizanswer.change-list #result_list tbody :is(th, td) {
+  display: block;
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.model-quizanswer.change-list #result_list tbody .action-checkbox {
+  grid-area: 1 / 1;
+}
+
+.model-quizanswer.change-list #result_list tbody .field-who {
+  grid-area: 1 / 2 / auto / -1;
+}
+
+.model-quizanswer #result_list .field-question_and_marks {
+  font-weight: 600;
+}
+
+.model-quizanswer #result_list .field-question_and_marks span {
+  font-weight: 400;
+}
+
+.model-quizanswer.change-list #result_list tbody .field-student_answer {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--muted);
+  white-space: pre-line;
+}
+
+.model-quizanswer #result_list .field-marking_guide {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.model-quizanswer.change-list #result_list tbody .field-marks_awarded {
+  grid-column: 1 / 3;
+}
+
+.model-quizanswer.change-list #result_list tbody .field-feedback {
+  grid-column: 3;
+}
+
+.model-quizanswer #result_list :is(.field-marks_awarded, .field-feedback)::before {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+}
+
+.model-quizanswer #result_list .field-marks_awarded::before {
+  content: "Marks";
+}
+
+.model-quizanswer #result_list .field-feedback::before {
+  content: "Feedback";
+}
+
+.model-quizanswer #result_list :is(.field-marks_awarded input, .field-feedback textarea) {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+/* Django appends a cell that holds only the row's hidden id. */
+.model-quizanswer.change-list #result_list tbody td:has(> input[type="hidden"]:only-child) {
+  display: none;
+}
+
+/* Save stays in reach however long the queue is. */
+.model-quizanswer #changelist .changelist-footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--background);
+}
+
 /* ---------- Change form ---------- */
 .submit-row {
   position: sticky;

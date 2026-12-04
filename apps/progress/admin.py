@@ -1,6 +1,9 @@
+from django import forms
 from django.contrib import admin
 from django.db import transaction
-from django.utils.html import format_html, linebreaks
+from django.template.defaultfilters import linebreaksbr, pluralize
+from django.utils.html import format_html
+from django.utils.timesince import timesince
 
 from .models import (
     FlashcardState,
@@ -89,15 +92,14 @@ class AwaitingMarkingFilter(admin.SimpleListFilter):
 
 @admin.register(QuizAnswer)
 class QuizAnswerAdmin(admin.ModelAdmin):
+    # Each row is drawn as a card (shadcn.css, "Marking cards"), so the marks box is never off screen.
     list_display = (
-        "attempt",
-        "question",
+        "who",
+        "question_and_marks",
         "student_answer",
         "marking_guide",
-        "max_marks",
         "marks_awarded",
         "feedback",
-        "is_correct",
     )
     list_editable = ("marks_awarded", "feedback")
     list_filter = (AwaitingMarkingFilter, "question__format", "attempt__quiz__subject", "is_correct")
@@ -108,21 +110,47 @@ class QuizAnswerAdmin(admin.ModelAdmin):
     def has_add_permission(self, request):
         return False
 
+    def get_ordering(self, request):
+        # The queue is worked oldest first; other views keep the newest on top.
+        if request.GET.get(AwaitingMarkingFilter.parameter_name) == "pending":
+            return ("attempt__completed_at", "pk")
+        return ("-pk",)
+
+    def get_changelist_form(self, request, **kwargs):
+        # The column headings are hidden in the card layout, so the inputs carry their own names.
+        kwargs["widgets"] = {
+            "marks_awarded": forms.NumberInput(attrs={"aria-label": "Marks awarded", "min": 0, "inputmode": "numeric"}),
+            "feedback": forms.Textarea(attrs={"aria-label": "Feedback", "rows": 2, "placeholder": "Feedback (optional)"}),
+        }
+        return super().get_changelist_form(request, **kwargs)
+
+    @admin.display(description="Attempt", ordering="attempt__completed_at")
+    def who(self, obj):
+        attempt = obj.attempt
+        text = f"{attempt.user.get_username()} · {attempt.quiz.title}"
+        if obj.marks_awarded is None and attempt.completed_at:
+            text += f" · waiting {timesince(attempt.completed_at, depth=1)}"
+        return text
+
+    @admin.display(description="Question")
+    def question_and_marks(self, obj):
+        marks = obj.question.marks
+        return format_html(
+            "{} <span>({} mark{})</span>", linebreaksbr(obj.question.text, autoescape=True), marks, pluralize(marks)
+        )
+
     @admin.display(description="Student answer")
     def student_answer(self, obj):
         return obj.selected_answer.text if obj.selected_answer else obj.selected_text or "No answer"
 
     @admin.display(description="Expected answer / mark scheme")
     def marking_guide(self, obj):
+        expected = obj.question.expected_answer.replace("|", " / ")
         return format_html(
-            "<strong>{}</strong>{}",
-            obj.question.expected_answer.replace("|", " / "),
-            linebreaks(obj.question.mark_scheme, autoescape=True),
+            "{}{}",
+            format_html("Expected: <strong>{}</strong><br>", expected) if expected else "",
+            linebreaksbr(obj.question.mark_scheme, autoescape=True),
         )
-
-    @admin.display(description="Out of")
-    def max_marks(self, obj):
-        return obj.question.marks
 
     def save_model(self, request, obj, form, change):
         from .views import finalize_attempt

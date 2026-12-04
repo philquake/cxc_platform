@@ -1224,9 +1224,20 @@ class QuizXPPolicyTests(TestCase):
 		answer = QuizAnswer.objects.get(question=worded)
 		self.client.force_login(get_user_model().objects.create_superuser("teacher", "t@example.com", "pw"))
 		url = reverse("admin:progress_quizanswer_changelist") + "?marking=pending"
+		newer = QuizAnswer.objects.create(
+			attempt=QuizAttempt.objects.create(user=self.user, quiz=self.quiz, completed_at=timezone.now()),
+			question=worded, selected_text="Newer",
+		)
+		QuizAttempt.objects.filter(pk=answer.attempt_id).update(completed_at=timezone.now() - timezone.timedelta(days=3))
+		Question.objects.filter(pk=worded.pk).update(mark_scheme="Names <power>\nand loss")
 		response = self.client.get(url)
+		self.assertContains(response, "Names &lt;power&gt;<br>and loss")  # line breaks kept, markup escaped
 		self.assertContains(response, "Loses data without power")
-		self.assertEqual(list(response.context["cl"].result_list), [answer])
+		self.assertContains(response, "waiting 3\xa0days")
+		self.assertContains(response, "(4 marks)")
+		self.assertContains(response, 'aria-label="Marks awarded"')
+		self.assertEqual(list(response.context["cl"].result_list), [answer, newer])  # oldest first
+		newer.attempt.delete()
 		response = self.client.post(url, {
 			"form-TOTAL_FORMS": "1", "form-INITIAL_FORMS": "1",
 			"form-0-id": answer.id, "form-0-marks_awarded": "3", "form-0-feedback": "Good", "_save": "Save",

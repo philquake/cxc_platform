@@ -870,7 +870,7 @@ class ProgressFlowTests(TestCase):
 		self.assertEqual(response.status_code, 302)
 		self.assertIn("/quizzes/?attempt=", response["Location"])
 		result_response = self.client.get(response["Location"])
-		self.assertContains(result_response, "✓ Correct answer: 4")
+		self.assertContains(result_response, "✓ Correct answer: <span class=\"answer-text\">4</span>")
 		self.assertContains(result_response, "Because 2 + 2 = 4, the correct answer is four.")
 		attempt = QuizAttempt.objects.get(user=self.user, quiz=self.quiz)
 		self.assertEqual(attempt.score, 0)

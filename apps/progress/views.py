@@ -461,6 +461,22 @@ def finalize_attempt(attempt, update_streak=True):
 		)
 
 
+@transaction.atomic
+def settle_attempt(attempt_id):
+	"""After an answer is marked: finish the attempt once nothing is left to mark, else fix a finished attempt's score."""
+	# Lock the attempt so two markers finishing it at once can't both award XP.
+	attempt = QuizAttempt.objects.select_for_update().get(pk=attempt_id)
+	if attempt.answers.filter(marks_awarded__isnull=True).exists():
+		return
+	if attempt.awaiting_review:
+		# Marking happens later, so it shouldn't move the student's streak.
+		finalize_attempt(attempt, update_streak=False)
+	else:
+		# A correction after finalising fixes the score; XP and mastery stay as first recorded.
+		attempt.score = sum(attempt.answers.values_list("marks_awarded", flat=True))
+		attempt.save(update_fields=["score"])
+
+
 @login_required
 @require_POST
 @transaction.atomic

@@ -1257,7 +1257,11 @@ ul.toplinks li a:visited {
   padding: 10px 12px;
   border-radius: var(--radius-md);
   background: var(--muted);
-  white-space: pre-line;
+  white-space: pre-wrap;
+}
+
+.model-quizanswer #result_list .field-marking_guide strong {
+  white-space: pre-wrap;
 }
 
 .model-quizanswer #result_list .field-marking_guide {

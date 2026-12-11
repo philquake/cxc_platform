@@ -153,23 +153,13 @@ class QuizAnswerAdmin(admin.ModelAdmin):
         )
 
     def save_model(self, request, obj, form, change):
-        from .views import finalize_attempt
+        from .views import settle_attempt
 
         if obj.marks_awarded is not None:
             obj.is_correct = obj.marks_awarded == obj.question.marks
         with transaction.atomic():
             super().save_model(request, obj, form, change)
-            # Lock the attempt so two markers finishing it at once can't both award XP.
-            attempt = QuizAttempt.objects.select_for_update().get(pk=obj.attempt_id)
-            if attempt.answers.filter(marks_awarded__isnull=True).exists():
-                return
-            if attempt.awaiting_review:
-                # Marking happens later, so it shouldn't move the student's streak.
-                finalize_attempt(attempt, update_streak=False)
-            else:
-                # A correction after finalising fixes the score; XP and mastery stay as first recorded.
-                attempt.score = sum(attempt.answers.values_list("marks_awarded", flat=True))
-                attempt.save(update_fields=["score"])
+            settle_attempt(obj.attempt_id)
 
 
 class StudyPlanItemInline(admin.TabularInline):

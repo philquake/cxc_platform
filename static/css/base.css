@@ -250,3 +250,13 @@ p {
 .btn.btn-ghost {
   border-color: var(--color-control-border);
 }
+
+/* Typed answers and code keep their line breaks and indentation. */
+.answer-text {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: top;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

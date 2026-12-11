@@ -58,7 +58,7 @@
                             {% if mistake.selected_answer_id == answer.id %}<small>You picked this</small>{% endif %}
                         </label>
                     {% empty %}
-                        {% if mistake.selected_text %}<p class="mistake-answer mistake-answer-wrong"><span aria-hidden="true">✗</span> {{ mistake.selected_text }} <small>You answered this</small></p>{% endif %}
+                        {% if mistake.selected_text %}<p class="mistake-answer mistake-answer-wrong"><span aria-hidden="true">✗</span> <span class="answer-text">{{ mistake.selected_text }}</span> <small>You answered this</small></p>{% endif %}
                     {% endfor %}
                 </fieldset>
 

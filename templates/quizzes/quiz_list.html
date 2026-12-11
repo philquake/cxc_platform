@@ -27,7 +27,7 @@
                             <div class="quiz-result-item is-incorrect">
                                 <p class="quiz-result-item-question">{{ forloop.counter }}. {{ answer.question.text }}</p>
                                 <p class="quiz-result-item-status">
-                                    {% if answer.marks_awarded is None %}<span class="sr-only">Awaiting marking.</span>{% else %}<span class="sr-only">Incorrect.</span><span aria-hidden="true">✗</span>{% endif %} Your answer: {% if answer.selected_answer %}{{ answer.selected_answer.text }}{% elif answer.selected_text %}{{ answer.selected_text }}{% else %}No answer selected{% endif %}
+                                    {% if answer.marks_awarded is None %}<span class="sr-only">Awaiting marking.</span>{% else %}<span class="sr-only">Incorrect.</span><span aria-hidden="true">✗</span>{% endif %} Your answer: {% if answer.selected_answer %}<span class="answer-text">{{ answer.selected_answer.text }}</span>{% elif answer.selected_text %}<span class="answer-text">{{ answer.selected_text }}</span>{% else %}No answer selected{% endif %}
                                 </p>
                                 {% if answer.marks_awarded is None %}
                                     <p class="quiz-result-item-marks">This answer is waiting to be marked.</p>
@@ -38,7 +38,7 @@
                                     <p class="quiz-result-item-explanation">Teacher feedback: {{ answer.feedback }}</p>
                                 {% endif %}
                                 {% if answer.question.correct_answer_text %}
-                                    <p class="quiz-result-item-correct">✓ Correct answer: {{ answer.question.correct_answer_text }}</p>
+                                    <p class="quiz-result-item-correct">✓ Correct answer: <span class="answer-text">{{ answer.question.correct_answer_text }}</span></p>
                                 {% endif %}
                                 {% if answer.question.explanation %}
                                     <p class="quiz-result-item-explanation">{{ answer.question.explanation }}</p>

@@ -203,7 +203,7 @@
     text-decoration: none;
 }
 
-.mistake-bank-page .mistake-answer > span {
+.mistake-bank-page .mistake-answer > span[aria-hidden] {
     flex: 0 0 16px;
     font-family: var(--font-body);
     font-weight: 700;

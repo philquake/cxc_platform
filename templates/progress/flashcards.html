@@ -37,7 +37,7 @@
                         </div>
                         <div class="flashcard-face flashcard-back" data-face="back" aria-hidden="true" inert>
                             <p class="flashcard-answer">
-                                {{ card.question.correct_answer_text|default:"See the explanation below." }}
+                                <span class="answer-text">{{ card.question.correct_answer_text|default:"See the explanation below." }}</span>
                             </p>
                             {% if card.question.explanation %}
                                 <p class="flashcard-explanation">{{ card.question.explanation }}</p>

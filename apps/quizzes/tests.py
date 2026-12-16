@@ -557,6 +557,20 @@ class AutoDrawTests(TestCase):
 		for _ in range(10):
 			self.assertEqual({q.pk for q in self.drawn(self.quiz, self.user)}, {q.pk for q in self.questions[3:]})
 
+	def test_answers_awaiting_marking_count_as_seen_but_not_as_wrong(self):
+		other = Quiz.objects.create(subject=self.subject, title="Mock", is_mock=True)
+		attempt = QuizAttempt.objects.create(user=self.user, quiz=other, total_questions=4, total_marks=4, completed_at=timezone.now())
+		for question in self.questions[:3]:
+			QuizAnswer.objects.create(attempt=attempt, question=question, selected_text="waiting")
+		for _ in range(10):
+			self.assertEqual({q.pk for q in self.drawn(self.quiz, self.user)}, {q.pk for q in self.questions[3:]})
+		# Once everything is seen, a marked miss outranks the ones still waiting.
+		for question in self.questions[3:]:
+			QuizAnswer.objects.create(attempt=attempt, question=question, is_correct=question == self.questions[3], marks_awarded=int(question == self.questions[3]))
+		self.quiz.draw_size = 2
+		for _ in range(10):
+			self.assertEqual({q.pk for q in self.drawn(self.quiz, self.user)}, {q.pk for q in self.questions[4:]})
+
 	def test_bank_smaller_than_the_minimum_is_not_offered(self):
 		Question.objects.filter(pk__in=[q.pk for q in self.questions[2:]]).update(is_active=False)
 		self.assertEqual(self.drawn(self.quiz, self.user), [])

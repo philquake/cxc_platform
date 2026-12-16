@@ -99,15 +99,18 @@ def draw_lesson_questions(user, quiz):
     pool = list(eligible_questions(quiz.topic, quiz.lesson, quiz.difficulty or "medium", quiz.pathway).prefetch_related("answers"))
     if len(pool) < MIN_DRAW:
         return []
-    seen, wrong = set(), set()
+    seen, marked, wrong = set(), set(), set()
     if user.is_authenticated:
         history = QuizAnswer.objects.filter(
-            attempt__user=user, question__in=pool, marks_awarded__isnull=False
-        ).order_by("-attempt__completed_at", "-id").values_list("question_id", "is_correct")
-        for question_id, is_correct in history:
-            if question_id not in seen and not is_correct:
-                wrong.add(question_id)
+            attempt__user=user, question__in=pool
+        ).order_by("-attempt__completed_at", "-id").values_list("question_id", "is_correct", "marks_awarded")
+        for question_id, is_correct, marks_awarded in history:
             seen.add(question_id)
+            # An answer awaiting marking is seen, but only the latest marked one says whether it was wrong.
+            if marks_awarded is not None and question_id not in marked:
+                marked.add(question_id)
+                if not is_correct:
+                    wrong.add(question_id)
     random.shuffle(pool)
     pool.sort(key=lambda q: 0 if q.id not in seen else 1 if q.id in wrong else 2)  # stable: shuffle kept within a group
     chosen = pool[: draw_size(quiz)]

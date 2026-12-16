@@ -17,7 +17,7 @@ Each student is moved between three quiz pathways (guided, personalised, exam pr
 - Flashcards (SM-2 spaced repetition) made automatically from missed questions, and a mistake bank
 - XP, levels, daily streaks and topic/subject leaderboards, with a "Hide me from leaderboards" setting
 - Topic mastery, exam readiness and a personal study plan built from an exam date
-- Evening study reminder emails (flashcards due, today's plan, streak at risk), with one-click unsubscribe
+- Evening study reminder emails (daily in the 30 days before an exam, otherwise 2, 4 and 7 days after the last study day), with one-click unsubscribe
 - Site search, a binary converter tool, and email verification at signup
 - Profile page with study log, data download (JSON) and self-service account deletion
 

@@ -27,7 +27,7 @@ class Profile(models.Model):
     study_reminders = models.BooleanField(
         "Email me study reminders",
         default=True,
-        help_text="An evening email when you have flashcards due, study plan tasks or a streak to keep.",
+        help_text="An occasional evening email when you have something to review, or a daily one in the month before your exam date.",
     )
     # Set at signup; the account stays inactive until the emailed link clears it.
     awaiting_verification = models.BooleanField(default=False)

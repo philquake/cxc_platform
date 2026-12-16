@@ -11,15 +11,19 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 
-from apps.progress.models import FlashcardState, StudyPlanItem, UserProgress
+from apps.progress.models import FlashcardState, StudyPlan, StudyPlanItem, UserProgress
 
 logger = logging.getLogger(__name__)
 # Only students who studied this past week, so a lapsed account isn't emailed every evening forever.
 ACTIVE_WITHIN_DAYS = 7
+# Without an exam countdown, email only this many days after the last study day, so it tapers off.
+NUDGE_DAYS = {2, 4, 7}
+# Daily reminders start this many days before an exam, so a far-off date isn't months of email.
+COUNTDOWN_DAYS = 30
 
 
 class Command(BaseCommand):
-	help = "Email students who haven't studied today about due flashcards, today's study plan and their streak. Run once each evening."
+	help = "Email students who haven't studied today: daily in the 30 days before an exam, otherwise 2, 4 and 7 days after they last studied. Run once each evening."
 
 	def handle(self, *args, **options):
 		# Piggybacks on this daily job so expired login sessions don't pile up in the database.
@@ -35,13 +39,18 @@ class Command(BaseCommand):
 		sent = 0
 		for progress in students:
 			user = progress.user
+			exam = StudyPlan.objects.filter(
+				user=user, is_active=True, target_date__gt=today, target_date__lte=today + timedelta(days=COUNTDOWN_DAYS)
+			).select_related("subject").first()
+			if not exam and (today - progress.last_activity_date).days not in NUDGE_DAYS:
+				continue
 			due_cards = FlashcardState.objects.filter(user=user, question__is_active=True, due_at__lte=today).count()
 			# Quiz items are left out: their completion is worked out on the plan page, not stored.
 			plan_items = StudyPlanItem.objects.filter(
 				plan__user=user, plan__is_active=True, scheduled_date=today, completed=False
 			).exclude(item_type=StudyPlanItem.QUIZ).count()
-			streak = progress.current_streak if progress.last_activity_date == today - timedelta(days=1) else 0
-			if not (due_cards or plan_items or streak):
+			streak = progress.live_streak
+			if not (exam or due_cards or plan_items or streak):
 				continue
 			# Shared cache, so a second run the same evening (a retry, a manual re-run) doesn't email anyone twice.
 			if not cache.add(f"reminder:{user.pk}:{today}", True, 24 * 60 * 60):
@@ -51,6 +60,8 @@ class Command(BaseCommand):
 				"due_cards": due_cards,
 				"plan_items": plan_items,
 				"streak": streak,
+				"exam": exam,
+				"days_left": (exam.target_date - today).days if exam else 0,
 				"dashboard_url": settings.SITE_URL + reverse("progress:dashboard"),
 				"flashcards_url": settings.SITE_URL + reverse("progress:flashcard-hub"),
 				"stop_url": settings.SITE_URL + reverse(

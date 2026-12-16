@@ -1727,7 +1727,7 @@ class StudyReminderTests(TestCase):
 		question = Question.objects.create(subject=subject, topic=topic, lesson=lesson, text="2 + 2?")
 		FlashcardState.objects.create(user=self.user, question=question, due_at=self.today)
 		self.progress = UserProgress.objects.create(
-			user=self.user, current_streak=3, last_activity_date=self.today - timedelta(days=1)
+			user=self.user, current_streak=3, last_activity_date=self.today - timedelta(days=2)
 		)
 
 	def run_command(self):
@@ -1769,7 +1769,7 @@ class StudyReminderTests(TestCase):
 			self.progress.save()
 			self.assertEqual(self.run_command(), [], last_active)
 
-		self.progress.last_activity_date = self.today - timedelta(days=1)
+		self.progress.last_activity_date = self.today - timedelta(days=2)
 		self.progress.save()
 		self.user.email = ""
 		self.user.save()
@@ -1779,10 +1779,40 @@ class StudyReminderTests(TestCase):
 		from datetime import timedelta
 
 		FlashcardState.objects.update(due_at=self.today + timedelta(days=3))
-		self.progress.last_activity_date = self.today - timedelta(days=2)  # streak already broken
+		self.progress.last_activity_date = self.today - timedelta(days=2)
+		self.progress.freeze_used_on = self.today - timedelta(days=3)  # no freeze left, so the streak is broken
 		self.progress.save()
 
 		self.assertEqual(self.run_command(), [])
+
+	def emailed_after(self, idle_days):
+		from datetime import timedelta
+		from django.core.cache import cache
+
+		cache.clear()
+		self.progress.last_activity_date = self.today - timedelta(days=idle_days)
+		self.progress.save()
+		return bool(self.run_command())
+
+	def test_without_an_exam_date_reminders_go_out_on_days_2_4_and_7_only(self):
+		self.assertEqual([day for day in range(1, 11) if self.emailed_after(day)], [2, 4, 7])
+
+	def test_an_exam_countdown_gets_daily_reminders_until_the_exam(self):
+		from datetime import timedelta
+		from django.core import mail
+
+		plan = StudyPlan.objects.create(
+			user=self.user, subject=Subject.objects.get(), target_date=self.today + timedelta(days=12)
+		)
+		self.assertEqual([day for day in range(1, 11) if self.emailed_after(day)], list(range(1, 8)))
+		self.emailed_after(1)
+		self.assertEqual(mail.outbox[0].subject, "12 days until your Mathematics exam")
+		self.assertIn("12 days until your Mathematics exam.", mail.outbox[0].body)
+
+		for days_left, daily in ((31, False), (30, True), (1, True), (0, False), (-1, False)):
+			plan.target_date = self.today + timedelta(days=days_left)
+			plan.save()
+			self.assertEqual(self.emailed_after(1), daily, days_left)
 
 
 class AnswerMatchingTests(TestCase):

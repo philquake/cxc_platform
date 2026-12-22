@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 375" role="img" aria-label="Flowchart: Start, read mark, decision mark at least 50. Yes prints Pass, No prints Fail. Both paths join and reach Stop. The matching pseudocode is beside it."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:#5c6e82}.w{fill:#fff;font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.nv{fill:#2a4059;stroke:#2a4059}.no{fill:#fbe9e5;stroke:#b4442f;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.ds{fill:none;stroke:#b8860b;stroke-width:2;stroke-dasharray:6 4}.gr{fill:none;stroke:#b9c8d4;stroke-width:1}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker></defs>
+<rect class="hi" x="185" y="8" width="90" height="28" rx="14"/><text x="230.0" y="26.5" class="m" text-anchor="middle" xml:space="preserve">Start</text>
+<polyline class="ln" points="230,36 230,58" marker-end="url(#a)"/>
+<polygon class="hi" points="177,60 295,60 283,92 165,92"/><text x="230.0" y="80.0" class="m" text-anchor="middle" xml:space="preserve">READ mark</text>
+<polyline class="ln" points="230,92 230,118" marker-end="url(#a)"/>
+<polygon class="ac" points="230,120.0 315.0,160 230,200.0 145.0,160"/><text x="230" y="164" class="m" text-anchor="middle" xml:space="preserve">mark ≥ 50 ?</text>
+<polyline class="ln" points="145,160 80,160 80,218" marker-end="url(#a)"/>
+<polyline class="ln" points="315,160 380,160 380,218" marker-end="url(#a)"/>
+<text x="112" y="150" class="t" text-anchor="middle" xml:space="preserve">Yes</text>
+<text x="348" y="150" class="t" text-anchor="middle" xml:space="preserve">No</text>
+<polygon class="hi" points="22,220 150,220 138,252 10,252"/><text x="80.0" y="240.0" class="m" text-anchor="middle" xml:space="preserve">PRINT "Pass"</text>
+<polygon class="hi" points="322,220 450,220 438,252 310,252"/><text x="380.0" y="240.0" class="m" text-anchor="middle" xml:space="preserve">PRINT "Fail"</text>
+<polyline class="ln" points="80,252 80,290 228,290" marker-end="url(#a)"/>
+<polyline class="ln" points="380,252 380,290 232,290" marker-end="url(#a)"/>
+<polyline class="ln" points="230,290 230,328" marker-end="url(#a)"/>
+<rect class="hi" x="185" y="330" width="90" height="28" rx="14"/><text x="230.0" y="348.5" class="m" text-anchor="middle" xml:space="preserve">Stop</text>
+<text x="520" y="60" class="t" xml:space="preserve">Pseudocode</text>
+<text x="520" y="88" class="m" xml:space="preserve">START</text>
+<text x="520" y="110" class="m" xml:space="preserve">READ mark</text>
+<text x="520" y="132" class="m" xml:space="preserve">IF mark &gt;= 50 THEN</text>
+<text x="520" y="154" class="m" xml:space="preserve">   PRINT "Pass"</text>
+<text x="520" y="176" class="m" xml:space="preserve">ELSE</text>
+<text x="520" y="198" class="m" xml:space="preserve">   PRINT "Fail"</text>
+<text x="520" y="220" class="m" xml:space="preserve">ENDIF</text>
+<text x="520" y="242" class="m" xml:space="preserve">STOP</text>
+<text x="520" y="290" class="s" xml:space="preserve">Only one branch runs, then the</text>
+<text x="520" y="307" class="s" xml:space="preserve">two paths join before Stop.</text>
+</svg>

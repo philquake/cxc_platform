@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-label="The same loop with and without begin and end. With begin and end, both the readln and the total line repeat five times. Without them only the readln repeats, and the total line runs once after the loop, so only the last mark is added."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:#5c6e82}.w{fill:#fff;font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.nv{fill:#2a4059;stroke:#2a4059}.no{fill:#fbe9e5;stroke:#b4442f;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.ds{fill:none;stroke:#b8860b;stroke-width:2;stroke-dasharray:6 4}.gr{fill:none;stroke:#b9c8d4;stroke-width:1}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker></defs>
+<text x="185" y="22" class="h" text-anchor="middle" xml:space="preserve">With begin … end</text>
+<text x="575" y="22" class="h" text-anchor="middle" xml:space="preserve">Without</text>
+<rect class="box" x="15" y="36" width="340" height="150" rx="6"/>
+<rect class="box" x="405" y="36" width="340" height="150" rx="6"/>
+<rect class="hi" x="42" y="88" width="300" height="49" rx="3"/>
+<rect class="hi" x="432" y="60" width="300" height="27" rx="3"/>
+<rect class="no" x="432" y="88" width="300" height="27" rx="3"/>
+<text x="30" y="56" class="m" xml:space="preserve">for i := 1 to 5 do</text><text x="30" y="80" class="m" xml:space="preserve">begin</text><text x="30" y="104" class="m" xml:space="preserve">   readln(mark);</text><text x="30" y="128" class="m" xml:space="preserve">   total := total + mark;</text><text x="30" y="152" class="m" xml:space="preserve">end;</text>
+<text x="420" y="56" class="m" xml:space="preserve">for i := 1 to 5 do</text><text x="420" y="80" class="m" xml:space="preserve">   readln(mark);</text><text x="420" y="104" class="m" xml:space="preserve">   total := total + mark;</text>
+<text x="185" y="208" class="t" text-anchor="middle" xml:space="preserve">Both lines repeat 5 times</text>
+<text x="575" y="208" class="t" text-anchor="middle" xml:space="preserve">Only readln repeats; total runs once</text>
+<text x="575" y="226" class="s" text-anchor="middle" xml:space="preserve">so only the last mark is added</text>
+</svg>

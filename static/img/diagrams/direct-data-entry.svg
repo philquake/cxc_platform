@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-label="Four direct data entry devices. OMR reads shaded marks on multiple-choice sheets. OCR reads printed characters. MICR reads magnetic ink on cheques. A bar code reader reads light and dark lines at checkouts."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:#5c6e82}.w{fill:#fff;font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.nv{fill:#2a4059;stroke:#2a4059}.no{fill:#fbe9e5;stroke:#b4442f;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.ds{fill:none;stroke:#b8860b;stroke-width:2;stroke-dasharray:6 4}.gr{fill:none;stroke:#b9c8d4;stroke-width:1}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker></defs>
+<rect class="box" x="12" y="10" width="175" height="200" rx="6"/>
+<text x="99" y="34" class="h" text-anchor="middle" xml:space="preserve">OMR</text>
+<text x="99" y="156" text-anchor="middle" xml:space="preserve">Reads: shaded marks</text>
+<text x="99" y="180" class="s" text-anchor="middle" xml:space="preserve">multiple-choice sheets</text>
+<rect class="box" x="199" y="10" width="175" height="200" rx="6"/>
+<text x="286" y="34" class="h" text-anchor="middle" xml:space="preserve">OCR</text>
+<text x="286" y="156" text-anchor="middle" xml:space="preserve">Reads: printed characters</text>
+<text x="286" y="180" class="s" text-anchor="middle" xml:space="preserve">turns a page into text</text>
+<rect class="box" x="386" y="10" width="175" height="200" rx="6"/>
+<text x="473" y="34" class="h" text-anchor="middle" xml:space="preserve">MICR</text>
+<text x="473" y="156" text-anchor="middle" xml:space="preserve">Reads: magnetic ink</text>
+<text x="473" y="180" class="s" text-anchor="middle" xml:space="preserve">Use: bank cheques</text>
+<rect class="box" x="573" y="10" width="175" height="200" rx="6"/>
+<text x="660" y="34" class="h" text-anchor="middle" xml:space="preserve">Bar code reader</text>
+<text x="660" y="156" text-anchor="middle" xml:space="preserve">Reads: light and dark lines</text>
+<text x="660" y="180" class="s" text-anchor="middle" xml:space="preserve">supermarket checkouts</text>
+<circle cx="60" cy="66" r="7" fill="#fff" stroke="#365c81"/><circle cx="84" cy="66" r="7" fill="#2a4059" stroke="#365c81"/><circle cx="108" cy="66" r="7" fill="#fff" stroke="#365c81"/><circle cx="132" cy="66" r="7" fill="#fff" stroke="#365c81"/><circle cx="60" cy="94" r="7" fill="#fff" stroke="#365c81"/><circle cx="84" cy="94" r="7" fill="#fff" stroke="#365c81"/><circle cx="108" cy="94" r="7" fill="#fff" stroke="#365c81"/><circle cx="132" cy="94" r="7" fill="#2a4059" stroke="#365c81"/><circle cx="60" cy="122" r="7" fill="#2a4059" stroke="#365c81"/><circle cx="84" cy="122" r="7" fill="#fff" stroke="#365c81"/><circle cx="108" cy="122" r="7" fill="#fff" stroke="#365c81"/><circle cx="132" cy="122" r="7" fill="#fff" stroke="#365c81"/>
+<text x="36" y="70" class="m" xml:space="preserve">1</text><text x="36" y="98" class="m" xml:space="preserve">2</text><text x="36" y="126" class="m" xml:space="preserve">3</text>
+<rect class="hi" x="224" y="54" width="125" height="82" rx="2"/>
+<text x="286" y="76" class="m" text-anchor="middle" xml:space="preserve">Dear parent,</text>
+<text x="286" y="96" class="m" text-anchor="middle" xml:space="preserve">School opens</text>
+<text x="286" y="116" class="m" text-anchor="middle" xml:space="preserve">on Monday.</text>
+<rect class="hi" x="398" y="54" width="151" height="82" rx="2"/>
+<text x="408" y="74" class="m" xml:space="preserve">Pay: K. Brown</text>
+<text x="408" y="94" class="m" xml:space="preserve">$5,000.00</text>
+<text x="408" y="125" class="m" xml:space="preserve">⑆001234⑆ 56789⑈</text>
+<rect x="609" y="58" width="9" height="56" fill="#2a4059"/><rect x="621" y="58" width="6" height="56" fill="#2a4059"/><rect x="639" y="58" width="3" height="56" fill="#2a4059"/><rect x="651" y="58" width="3" height="56" fill="#2a4059"/><rect x="660" y="58" width="3" height="56" fill="#2a4059"/><rect x="675" y="58" width="6" height="56" fill="#2a4059"/><rect x="684" y="58" width="9" height="56" fill="#2a4059"/><rect x="696" y="58" width="6" height="56" fill="#2a4059"/>
+<text x="660" y="130" class="m" text-anchor="middle" xml:space="preserve">0 12345 67890</text>
+</svg>

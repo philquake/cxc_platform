@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-label="Block diagram of a computer. Solid arrows show data flow: input unit to main memory, main memory to and from the ALU, main memory to and from secondary storage, and main memory to the output unit. Dotted arrows show control signals from the control unit to every other unit."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:#5c6e82}.w{fill:#fff;font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.nv{fill:#2a4059;stroke:#2a4059}.no{fill:#fbe9e5;stroke:#b4442f;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.ds{fill:none;stroke:#b8860b;stroke-width:2;stroke-dasharray:6 4}.gr{fill:none;stroke:#b9c8d4;stroke-width:1}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker></defs>
+<rect class="gr" stroke-dasharray="4 3" x="210" y="10" width="340" height="230" rx="10"/>
+<text x="222" y="30" class="s" xml:space="preserve">CPU and main memory</text>
+<rect class="ac" x="290" y="40" width="180" height="42" rx="6"/><text x="380.0" y="65.5" class="t" text-anchor="middle" xml:space="preserve">Control unit</text>
+<rect class="hi" x="290" y="110" width="180" height="42" rx="6"/><text x="380.0" y="135.5" class="t" text-anchor="middle" xml:space="preserve">ALU</text>
+<rect class="hi" x="290" y="185" width="180" height="42" rx="6"/><text x="380.0" y="210.5" class="t" text-anchor="middle" xml:space="preserve">Main memory</text>
+<rect class="box" x="20" y="185" width="140" height="42" rx="6"/><text x="90.0" y="210.5" class="t" text-anchor="middle" xml:space="preserve">Input unit</text>
+<rect class="box" x="600" y="185" width="140" height="42" rx="6"/><text x="670.0" y="210.5" class="t" text-anchor="middle" xml:space="preserve">Output unit</text>
+<rect class="box" x="290" y="270" width="180" height="42" rx="6"/><text x="380.0" y="295.5" class="t" text-anchor="middle" xml:space="preserve">Secondary storage</text>
+<polyline class="ln" points="160,206 288,206" marker-end="url(#a)"/>
+<polyline class="ln" points="470,206 598,206" marker-end="url(#a)"/>
+<polyline class="ln" points="360,185 360,154" marker-end="url(#a)"/>
+<polyline class="ln" points="400,152 400,183" marker-end="url(#a)"/>
+<polyline class="ln" points="360,227 360,268" marker-end="url(#a)"/>
+<polyline class="ln" points="400,270 400,229" marker-end="url(#a)"/>
+<polyline class="ds" points="380,82 380,108" marker-end="url(#b)"/>
+<polyline class="ds" points="290,54 90,54 90,183" marker-end="url(#b)"/>
+<polyline class="ds" points="470,54 670,54 670,183" marker-end="url(#b)"/>
+<polyline class="ds" points="470,70 510,70 510,196 472,196" marker-end="url(#b)"/>
+<polyline class="ds" points="290,70 250,70 250,291 288,291" marker-end="url(#b)"/>
+<polyline class="ln" points="560,280 610,280" marker-end="url(#a)"/>
+<text x="620" y="284" xml:space="preserve">Data flow</text>
+<polyline class="ds" points="560,305 610,305" marker-end="url(#b)"/>
+<text x="620" y="309" xml:space="preserve">Control flow</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-label="A club membership form showing each content control: text box for the name, date picker for date of birth, drop-down list for form class, check box for agreeing to the rules, and a Submit command button."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:#5c6e82}.w{fill:#fff;font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.nv{fill:#2a4059;stroke:#2a4059}.no{fill:#fbe9e5;stroke:#b4442f;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.ds{fill:none;stroke:#b8860b;stroke-width:2;stroke-dasharray:6 4}.gr{fill:none;stroke:#b9c8d4;stroke-width:1}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker></defs>
+<rect class="box" x="230" y="8" width="300" height="270" rx="4"/>
+<rect class="nv" x="230" y="8" width="300" height="30" rx="4"/><text x="380.0" y="27.5" class="w" text-anchor="middle" xml:space="preserve">Club Membership Form</text>
+<text x="250" y="68" xml:space="preserve">Name</text>
+<rect class="hi" x="350" y="52" width="160" height="24" rx="2"/>
+<text x="358" y="68" class="s" xml:space="preserve">Enter your name</text>
+<text x="250" y="108" xml:space="preserve">Date of birth</text>
+<rect class="hi" x="350" y="92" width="160" height="24" rx="2"/>
+<text x="358" y="108" class="s" xml:space="preserve">14/05/2011</text>
+<text x="490" y="108" xml:space="preserve">▦</text>
+<text x="250" y="148" xml:space="preserve">Form class</text>
+<rect class="hi" x="350" y="132" width="160" height="24" rx="2"/>
+<text x="358" y="148" class="s" xml:space="preserve">4 Science</text>
+<text x="492" y="148" xml:space="preserve">▾</text>
+<rect class="hi" x="250" y="174" width="16" height="16" rx="2"/>
+<path d="M253,182 l4,5 l7,-10" fill="none" stroke="#2a4059" stroke-width="2"/>
+<text x="276" y="187" xml:space="preserve">I agree to the club rules</text>
+<rect class="ac" x="330" y="222" width="100" height="32" rx="6"/><text x="380.0" y="242.5" class="t" text-anchor="middle" xml:space="preserve">Submit</text>
+<rect class="ac" x="590" y="49" width="150" height="30" rx="4"/><text x="665.0" y="68.5" class="t" text-anchor="middle" xml:space="preserve">Text box</text><polyline class="ln" points="590,64 512,64" marker-end="url(#a)"/>
+<rect class="ac" x="590" y="89" width="150" height="30" rx="4"/><text x="665.0" y="108.5" class="t" text-anchor="middle" xml:space="preserve">Date picker</text><polyline class="ln" points="590,104 512,104" marker-end="url(#a)"/>
+<rect class="ac" x="590" y="129" width="150" height="30" rx="4"/><text x="665.0" y="148.5" class="t" text-anchor="middle" xml:space="preserve">Drop-down list</text><polyline class="ln" points="590,144 512,144" marker-end="url(#a)"/>
+<rect class="ac" x="20" y="167" width="150" height="30" rx="4"/><text x="95.0" y="186.5" class="t" text-anchor="middle" xml:space="preserve">Check box</text><polyline class="ln" points="170,182 248,182" marker-end="url(#a)"/>
+<rect class="ac" x="590" y="223" width="150" height="30" rx="4"/><text x="665.0" y="242.5" class="t" text-anchor="middle" xml:space="preserve">Command button</text><polyline class="ln" points="590,238 432,238" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="Inside the CPU: the control unit directs, the ALU calculates and compares, and registers hold current values. The CPU exchanges instructions and data with main memory. Below, the cycle: fetch, decode, execute, store."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:#5c6e82}.w{fill:#fff;font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.nv{fill:#2a4059;stroke:#2a4059}.no{fill:#fbe9e5;stroke:#b4442f;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.ds{fill:none;stroke:#b8860b;stroke-width:2;stroke-dasharray:6 4}.gr{fill:none;stroke:#b9c8d4;stroke-width:1}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker></defs>
+<rect class="hi" x="20" y="10" width="450" height="160" rx="10"/>
+<text x="36" y="32" class="h" xml:space="preserve">CPU</text>
+<rect class="ac" x="40" y="48" width="190" height="48" rx="6"/><text x="135.0" y="68.0" class="t" text-anchor="middle" xml:space="preserve">Control Unit</text><text x="135.0" y="85.0" class="s" text-anchor="middle" xml:space="preserve">directs everything</text>
+<rect class="box" x="260" y="48" width="190" height="48" rx="6"/><text x="355.0" y="68.0" class="t" text-anchor="middle" xml:space="preserve">ALU</text><text x="355.0" y="85.0" class="s" text-anchor="middle" xml:space="preserve">calculates and compares</text>
+<rect class="box" x="40" y="112" width="410" height="44" rx="6"/><text x="245.0" y="130.0" class="t" text-anchor="middle" xml:space="preserve">Registers</text><text x="245.0" y="147.0" class="s" text-anchor="middle" xml:space="preserve">tiny, very fast stores for the values in use now</text>
+<rect class="box" x="570" y="48" width="170" height="108" rx="6"/><text x="655.0" y="89.5" class="t" text-anchor="middle" xml:space="preserve">Main memory</text><text x="655.0" y="106.5" class="s" text-anchor="middle" xml:space="preserve">instructions</text><text x="655.0" y="123.5" class="s" text-anchor="middle" xml:space="preserve">and data</text>
+<polyline class="ln" points="570,80 472,80" marker-end="url(#a)"/>
+<polyline class="ln" points="470,124 568,124" marker-end="url(#a)"/>
+<text x="521" y="72" class="s" text-anchor="middle" xml:space="preserve">fetch</text>
+<text x="521" y="142" class="s" text-anchor="middle" xml:space="preserve">results</text>
+<rect class="hi" x="20" y="205" width="160" height="58" rx="6"/><text x="100.0" y="230.0" class="t" text-anchor="middle" xml:space="preserve">1. Fetch</text><text x="100.0" y="247.0" class="s" text-anchor="middle" xml:space="preserve">get next instruction</text>
+<rect class="hi" x="207" y="205" width="160" height="58" rx="6"/><text x="287.0" y="230.0" class="t" text-anchor="middle" xml:space="preserve">2. Decode</text><text x="287.0" y="247.0" class="s" text-anchor="middle" xml:space="preserve">work out its meaning</text>
+<rect class="hi" x="394" y="205" width="160" height="58" rx="6"/><text x="474.0" y="230.0" class="t" text-anchor="middle" xml:space="preserve">3. Execute</text><text x="474.0" y="247.0" class="s" text-anchor="middle" xml:space="preserve">carry it out</text>
+<rect class="hi" x="581" y="205" width="160" height="58" rx="6"/><text x="661.0" y="230.0" class="t" text-anchor="middle" xml:space="preserve">4. Store</text><text x="661.0" y="247.0" class="s" text-anchor="middle" xml:space="preserve">save the result</text>
+<polyline class="ln" points="180,234 205,234" marker-end="url(#a)"/>
+<polyline class="ln" points="367,234 392,234" marker-end="url(#a)"/>
+<polyline class="ln" points="554,234 579,234" marker-end="url(#a)"/>
+<polyline class="ln" points="661,263 661,285 100,285 100,265" marker-end="url(#a)"/>
+<text x="380" y="281" class="s" text-anchor="middle" xml:space="preserve">repeats for every instruction</text>
+</svg>

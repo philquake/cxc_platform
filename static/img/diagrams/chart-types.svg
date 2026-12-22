@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 225" role="img" aria-label="Four chart types. Column chart compares categories with vertical bars. Bar chart compares categories with horizontal bars, good for long names. Line chart shows a trend over time. Pie chart shows parts of one whole."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:#5c6e82}.w{fill:#fff;font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.nv{fill:#2a4059;stroke:#2a4059}.no{fill:#fbe9e5;stroke:#b4442f;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.ds{fill:none;stroke:#b8860b;stroke-width:2;stroke-dasharray:6 4}.gr{fill:none;stroke:#b9c8d4;stroke-width:1}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker></defs>
+<text x="95" y="22" class="h" text-anchor="middle" xml:space="preserve">Column</text><text x="95" y="186" text-anchor="middle" xml:space="preserve">Compare categories</text><text x="95" y="206" class="s" text-anchor="middle" xml:space="preserve">points by house</text>
+<text x="283" y="22" class="h" text-anchor="middle" xml:space="preserve">Bar</text><text x="283" y="186" text-anchor="middle" xml:space="preserve">Compare, long names</text><text x="283" y="206" class="s" text-anchor="middle" xml:space="preserve">sales by juice flavour</text>
+<text x="471" y="22" class="h" text-anchor="middle" xml:space="preserve">Line</text><text x="471" y="186" text-anchor="middle" xml:space="preserve">Trend over time</text><text x="471" y="206" class="s" text-anchor="middle" xml:space="preserve">rainfall by month</text>
+<text x="659" y="22" class="h" text-anchor="middle" xml:space="preserve">Pie</text><text x="659" y="186" text-anchor="middle" xml:space="preserve">Parts of a whole</text><text x="659" y="206" class="s" text-anchor="middle" xml:space="preserve">share of total points</text>
+<polyline class="ln" points="20,40 20,150 165,150"/>
+<rect class="hi" x="34" y="90" width="22" height="60"/>
+<rect class="hi" x="66" y="55" width="22" height="95"/>
+<rect class="hi" x="98" y="110" width="22" height="40"/>
+<rect class="hi" x="130" y="75" width="22" height="75"/>
+<polyline class="ln" points="208,40 208,150 353,150"/>
+<rect class="hi" x="209" y="46" width="120" height="17"/>
+<rect class="hi" x="209" y="72" width="80" height="17"/>
+<rect class="hi" x="209" y="98" width="100" height="17"/>
+<rect class="hi" x="209" y="124" width="50" height="17"/>
+<polyline class="ln" points="396,40 396,150 541,150"/>
+<polyline class="ln" points="404,125 428,100 452,112 476,70 500,80 528,52"/>
+<circle cx="404" cy="125" r="4" fill="#b8860b"/>
+<circle cx="428" cy="100" r="4" fill="#b8860b"/>
+<circle cx="452" cy="112" r="4" fill="#b8860b"/>
+<circle cx="476" cy="70" r="4" fill="#b8860b"/>
+<circle cx="500" cy="80" r="4" fill="#b8860b"/>
+<circle cx="528" cy="52" r="4" fill="#b8860b"/>
+<path class="hi" d="M659,95 L659,40 A55,55 0 0 1 659,150 Z"/><path class="ac" d="M659,95 L659,150 A55,55 0 0 1 604,95 Z"/><path class="box" d="M659,95 L604,95 A55,55 0 0 1 659,40 Z"/>
+<text x="688" y="99" class="t" text-anchor="middle" xml:space="preserve">50%</text>
+<text x="636" y="122" class="t" text-anchor="middle" xml:space="preserve">25%</text>
+<text x="636" y="76" class="t" text-anchor="middle" xml:space="preserve">25%</text>
+</svg>

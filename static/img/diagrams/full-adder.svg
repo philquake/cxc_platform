@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-label="Full adder made from two half adders and an OR gate. The first half adder adds A and B giving sum S1 and carry C1. The second adds S1 and Cin giving Sum and carry C2. C1 OR C2 gives Cout. Worked example: A=1, B=1, Cin=1 gives Sum 1 and Cout 1."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:#5c6e82}.w{fill:#fff;font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.nv{fill:#2a4059;stroke:#2a4059}.no{fill:#fbe9e5;stroke:#b4442f;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.ds{fill:none;stroke:#b8860b;stroke-width:2;stroke-dasharray:6 4}.gr{fill:none;stroke:#b9c8d4;stroke-width:1}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker></defs>
+<text x="10" y="65" class="m" xml:space="preserve">A = 1</text>
+<text x="10" y="95" class="m" xml:space="preserve">B = 1</text>
+<text x="10" y="185" class="m" xml:space="preserve">Cin = 1</text>
+<polyline class="ln" points="60,61 118,61" marker-end="url(#a)"/>
+<polyline class="ln" points="60,91 118,91" marker-end="url(#a)"/>
+<rect class="hi" x="120" y="40" width="140" height="75" rx="6"/><text x="190.0" y="65.0" class="t" text-anchor="middle" xml:space="preserve">Half adder 1</text><text x="190.0" y="82.0" class="m" text-anchor="middle" xml:space="preserve">S1 = A ⊕ B</text><text x="190.0" y="99.0" class="m" text-anchor="middle" xml:space="preserve">C1 = A · B</text>
+<polyline class="ln" points="260,60 300,60 300,140 338,140" marker-end="url(#a)"/>
+<text x="308" y="112" class="m" xml:space="preserve">S1 = 0</text>
+<polyline class="ln" points="70,181 338,181" marker-end="url(#a)"/>
+<rect class="hi" x="340" y="120" width="150" height="80" rx="6"/><text x="415.0" y="147.5" class="t" text-anchor="middle" xml:space="preserve">Half adder 2</text><text x="415.0" y="164.5" class="m" text-anchor="middle" xml:space="preserve">Sum = S1 ⊕ Cin</text><text x="415.0" y="181.5" class="m" text-anchor="middle" xml:space="preserve">C2 = S1 · Cin</text>
+<polyline class="ln" points="490,185 690,185" marker-end="url(#a)"/>
+<text x="698" y="189" class="m" xml:space="preserve">Sum = 1</text>
+<polyline class="ln" points="260,98 280,98 280,40 568,40" marker-end="url(#a)"/>
+<text x="400" y="32" class="m" xml:space="preserve">C1 = 1</text>
+<polyline class="ln" points="490,140 530,140 530,70 568,70" marker-end="url(#a)"/>
+<text x="538" y="110" class="m" xml:space="preserve">C2 = 0</text>
+<rect class="ac" x="570" y="30" width="80" height="52" rx="6"/><text x="610.0" y="60.5" class="h" text-anchor="middle" xml:space="preserve">OR</text>
+<polyline class="ln" points="650,56 690,56" marker-end="url(#a)"/>
+<text x="698" y="60" class="m" xml:space="preserve">Cout = 1</text>
+<text x="380" y="240" class="m" text-anchor="middle" xml:space="preserve">Sum = A ⊕ B ⊕ Cin        Cout = (A · B) + (Cin · (A ⊕ B))</text>
+</svg>

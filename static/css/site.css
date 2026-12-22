@@ -249,6 +249,8 @@ body {
 .js [data-reveal="3"] { transition-delay: 180ms; }
 .js [data-reveal="4"] { transition-delay: 270ms; }
 @media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
+/* parts not scrolled to yet would print as blank gaps */
+@media print { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
 
 /* ---------- motion: press feedback, bar fills, meter pips, quiz steps ---------- */
 /* The global reduced-motion rule in base.css switches all of this off. */

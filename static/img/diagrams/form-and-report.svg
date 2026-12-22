@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="Left: a form for one student, with fields at the top and a sub-form listing the books that student borrowed. Right: a report grouped by form class, with a heading for each group, records sorted by name, a count for each group and a grand total."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:#5c6e82}.w{fill:#fff;font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.nv{fill:#2a4059;stroke:#2a4059}.no{fill:#fbe9e5;stroke:#b4442f;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.ds{fill:none;stroke:#b8860b;stroke-width:2;stroke-dasharray:6 4}.gr{fill:none;stroke:#b9c8d4;stroke-width:1}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker></defs>
+<text x="180" y="20" class="h" text-anchor="middle" xml:space="preserve">Form with sub-form (screen entry)</text>
+<rect class="box" x="15" y="32" width="335" height="250" rx="4"/>
+<rect class="nv" x="15" y="32" width="335" height="26" rx="4"/><text x="182.5" y="49.5" class="w" text-anchor="middle" xml:space="preserve">Student</text>
+<text x="35" y="84" xml:space="preserve">Student ID</text>
+<rect class="hi" x="120" y="68" width="120" height="24" rx="2"/><text x="180.0" y="84.5" class="m" text-anchor="middle" xml:space="preserve">S002</text>
+<text x="35" y="116" xml:space="preserve">Name</text>
+<rect class="hi" x="120" y="100" width="180" height="24" rx="2"/><text x="210.0" y="116.5" class="m" text-anchor="middle" xml:space="preserve">Marcus Reid</text>
+<text x="35" y="150" class="t" xml:space="preserve">Loans (sub-form)</text>
+<rect class="nv" x="35" y="160" width="180" height="26"/><text x="125.0" y="177.5" class="w" text-anchor="middle" xml:space="preserve">Title</text><rect class="nv" x="215" y="160" width="110" height="26"/><text x="270.0" y="177.5" class="w" text-anchor="middle" xml:space="preserve">Due</text><rect class="box" x="35" y="186" width="180" height="26"/><text x="125.0" y="203.5" class="m" text-anchor="middle" xml:space="preserve">Things Fall Apart</text><rect class="box" x="215" y="186" width="110" height="26"/><text x="270.0" y="203.5" class="m" text-anchor="middle" xml:space="preserve">12 Mar</text><rect class="box" x="35" y="212" width="180" height="26"/><text x="125.0" y="229.5" class="m" text-anchor="middle" xml:space="preserve">Island Tales</text><rect class="box" x="215" y="212" width="110" height="26"/><text x="270.0" y="229.5" class="m" text-anchor="middle" xml:space="preserve">15 Mar</text>
+<text x="35" y="268" class="s" xml:space="preserve">◀  Record 2 of 30  ▶</text>
+<text x="575" y="20" class="h" text-anchor="middle" xml:space="preserve">Report (printed summary)</text>
+<rect class="box" x="405" y="32" width="340" height="250" rx="2"/>
+<text x="575" y="58" class="h" text-anchor="middle" xml:space="preserve">Library Loans</text>
+<text x="575" y="76" class="s" text-anchor="middle" xml:space="preserve">Term 1 Overdue Books</text>
+<text x="425" y="102" class="t" xml:space="preserve">Form 4A</text>
+<text x="450" y="122" class="m" xml:space="preserve">Brown, Asha          2</text>
+<text x="450" y="140" class="m" xml:space="preserve">Brown, Devon         1</text>
+<text x="450" y="158" class="m" xml:space="preserve">Total for 4A         3</text>
+<text x="425" y="186" class="t" xml:space="preserve">Form 4B</text>
+<text x="450" y="206" class="m" xml:space="preserve">Reid, Marcus         2</text>
+<text x="450" y="224" class="m" xml:space="preserve">Total for 4B         2</text>
+<polyline class="ln" points="425,240 720,240"/>
+<text x="425" y="262" class="m" xml:space="preserve">Grand total             5</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-label="Data becomes information. Data: two waters at 150 dollars, one salad at 900, three cookies at 70, paid with 1500. Process: multiply, add and subtract. Information: bill of 1410 dollars and change of 90 dollars."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:#5c6e82}.w{fill:#fff;font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.nv{fill:#2a4059;stroke:#2a4059}.no{fill:#fbe9e5;stroke:#b4442f;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.ds{fill:none;stroke:#b8860b;stroke-width:2;stroke-dasharray:6 4}.gr{fill:none;stroke:#b9c8d4;stroke-width:1}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker></defs>
+<rect class="box" x="15" y="30" width="210" height="150" rx="6"/>
+<text x="120" y="54" class="h" text-anchor="middle" xml:space="preserve">DATA</text>
+<text x="35" y="82" class="m" xml:space="preserve">2 waters at $150</text>
+<text x="35" y="104" class="m" xml:space="preserve">1 salad at $900</text>
+<text x="35" y="126" class="m" xml:space="preserve">3 cookies at $70</text>
+<text x="35" y="148" class="m" xml:space="preserve">cash given $1500</text>
+<text x="120" y="170" class="s" text-anchor="middle" xml:space="preserve">raw facts</text>
+<polyline class="ln" points="225,105 272,105" marker-end="url(#a)"/>
+<rect class="hi" x="274" y="30" width="212" height="150" rx="6"/>
+<text x="380" y="54" class="h" text-anchor="middle" xml:space="preserve">PROCESS</text>
+<text x="294" y="82" class="m" xml:space="preserve">2 × 150 = 300</text>
+<text x="294" y="104" class="m" xml:space="preserve">1 × 900 = 900</text>
+<text x="294" y="126" class="m" xml:space="preserve">3 × 70 = 210</text>
+<text x="294" y="148" class="m" xml:space="preserve">1500 − 1410 = 90</text>
+<text x="380" y="170" class="s" text-anchor="middle" xml:space="preserve">the till calculates</text>
+<polyline class="ln" points="486,105 533,105" marker-end="url(#a)"/>
+<rect class="ac" x="535" y="30" width="210" height="150" rx="6"/>
+<text x="640" y="54" class="h" text-anchor="middle" xml:space="preserve">INFORMATION</text>
+<text x="565" y="90" class="m" xml:space="preserve">Bill:   $1410</text>
+<text x="565" y="116" class="m" xml:space="preserve">Change:   $90</text>
+<text x="640" y="148" class="s" text-anchor="middle" xml:space="preserve">meaningful and useful:</text>
+<text x="640" y="165" class="s" text-anchor="middle" xml:space="preserve">the customer knows what is due</text>
+</svg>

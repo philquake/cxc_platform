@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-label="Units of storage from smallest to largest: bit, byte, kilobyte, megabyte, gigabyte, terabyte. Eight bits make a byte. After that multiply by 1,024 to go to a smaller unit and divide by 1,024 to go to a larger unit."><style>text{font-family:Figtree,system-ui,Arial,sans-serif;font-size:13px;fill:#2a4059}.m{font-family:Consolas,'IBM Plex Mono',monospace;font-size:12px}.t{font-weight:700}.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:#5c6e82}.w{fill:#fff;font-weight:700}.box{fill:#fff;stroke:#365c81;stroke-width:1.5}.hi{fill:#e4eef5;stroke:#5b8db3;stroke-width:1.5}.ac{fill:#fdf0cf;stroke:#b8860b;stroke-width:1.5}.nv{fill:#2a4059;stroke:#2a4059}.no{fill:#fbe9e5;stroke:#b4442f;stroke-width:1.5}.ln{fill:none;stroke:#365c81;stroke-width:2}.ds{fill:none;stroke:#b8860b;stroke-width:2;stroke-dasharray:6 4}.gr{fill:none;stroke:#b9c8d4;stroke-width:1}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#365c81"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker></defs>
+<rect class="ac" x="15" y="70" width="90" height="50" rx="6"/><text x="60.0" y="99.5" class="h" text-anchor="middle" xml:space="preserve">bit</text>
+<rect class="hi" x="143" y="70" width="90" height="50" rx="6"/><text x="188.0" y="99.5" class="h" text-anchor="middle" xml:space="preserve">Byte</text>
+<rect class="hi" x="271" y="70" width="90" height="50" rx="6"/><text x="316.0" y="99.5" class="h" text-anchor="middle" xml:space="preserve">KB</text>
+<rect class="hi" x="399" y="70" width="90" height="50" rx="6"/><text x="444.0" y="99.5" class="h" text-anchor="middle" xml:space="preserve">MB</text>
+<rect class="hi" x="527" y="70" width="90" height="50" rx="6"/><text x="572.0" y="99.5" class="h" text-anchor="middle" xml:space="preserve">GB</text>
+<rect class="hi" x="655" y="70" width="90" height="50" rx="6"/><text x="700.0" y="99.5" class="h" text-anchor="middle" xml:space="preserve">TB</text>
+<polyline class="ln" points="105,84 141,84" marker-end="url(#a)"/>
+<polyline class="ln" points="233,84 269,84" marker-end="url(#a)"/>
+<polyline class="ln" points="361,84 397,84" marker-end="url(#a)"/>
+<polyline class="ln" points="489,84 525,84" marker-end="url(#a)"/>
+<polyline class="ln" points="617,84 653,84" marker-end="url(#a)"/>
+<polyline class="ln" points="143,106 107,106" marker-end="url(#a)"/>
+<polyline class="ln" points="271,106 235,106" marker-end="url(#a)"/>
+<polyline class="ln" points="399,106 363,106" marker-end="url(#a)"/>
+<polyline class="ln" points="527,106 491,106" marker-end="url(#a)"/>
+<polyline class="ln" points="655,106 619,106" marker-end="url(#a)"/>
+<text x="124" y="62" class="m" text-anchor="middle" xml:space="preserve">÷ 8</text>
+<text x="124" y="138" class="m" text-anchor="middle" xml:space="preserve">× 8</text>
+<text x="252" y="62" class="m" text-anchor="middle" xml:space="preserve">÷ 1,024</text><text x="252" y="138" class="m" text-anchor="middle" xml:space="preserve">× 1,024</text>
+<text x="380" y="62" class="m" text-anchor="middle" xml:space="preserve">÷ 1,024</text><text x="380" y="138" class="m" text-anchor="middle" xml:space="preserve">× 1,024</text>
+<text x="508" y="62" class="m" text-anchor="middle" xml:space="preserve">÷ 1,024</text><text x="508" y="138" class="m" text-anchor="middle" xml:space="preserve">× 1,024</text>
+<text x="636" y="62" class="m" text-anchor="middle" xml:space="preserve">÷ 1,024</text><text x="636" y="138" class="m" text-anchor="middle" xml:space="preserve">× 1,024</text>
+<text x="380" y="26" class="t" text-anchor="middle" xml:space="preserve">To a LARGER unit: divide →</text>
+<text x="380" y="172" class="t" text-anchor="middle" xml:space="preserve">← To a SMALLER unit: multiply</text>
+</svg>

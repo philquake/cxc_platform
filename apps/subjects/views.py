@@ -1,4 +1,4 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, render, redirect
 from django.db.models import Count, Prefetch, Q
 
 from apps.lessons.models import Lesson
@@ -144,6 +144,9 @@ def subject_detail(request, slug):
 
 def lesson_detail(request, subject_slug, lesson_slug):
     subject = get_subject_or_404(subject_slug)
+    # The Functions lesson moved from /lessons/utc/; keeps old links working.
+    if lesson_slug == "utc" and not Lesson.objects.filter(subject=subject, slug="utc").exists():
+        return redirect("subjects:lesson-detail", subject.slug, "functions-and-formulae", permanent=True)
     lesson = get_object_or_404(
         Lesson.objects,
         subject=subject,

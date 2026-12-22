@@ -319,3 +319,11 @@ class MockExamActionTests(TestCase):
     def test_valid_settings_create_a_mock(self):
         self.run_action(question_count="1", time_limit_minutes="30")
         self.assertEqual(Quiz.objects.get(is_mock=True).time_limit_minutes, 30)
+
+
+class RenamedLessonTests(TestCase):
+    def test_old_functions_address_redirects(self):
+        subject = Subject.objects.create(name="IT", code="IT")
+        Lesson.objects.create(subject=subject, title="Functions and Formulae", slug="functions-and-formulae", content="<p>x</p>")
+        response = self.client.get(f"/subjects/{subject.slug}/lessons/utc/")
+        self.assertRedirects(response, f"/subjects/{subject.slug}/lessons/functions-and-formulae/", status_code=301)

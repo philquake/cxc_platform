@@ -37,7 +37,7 @@
 .book:focus-visible { outline: 0; }
 .book:focus-visible .book-cover { outline: 4px solid #fff; outline-offset: -10px; }
 .book-cover, .book-spine, .book-pages { position: absolute; display: block; }
-.book-cover { inset: 0; overflow: hidden; color: var(--ink); background: var(--cover) url(../img/book-cover.webp) center / 100% 100%; background-blend-mode: hard-light; border-radius: 2px 7px 7px 2px; text-align: left; container-type: inline-size; }
+.book-cover { inset: 0; overflow: hidden; color: var(--ink); background: var(--cover); border-radius: 2px 7px 7px 2px; text-align: left; container-type: inline-size; }
 .book-cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0003 0, #0000 3%, #fff3 5%, #0000 8%); }
 .book-label { position: absolute; left: 11%; right: 19%; top: 8%; min-height: 40cqw; padding: 5cqw; color: var(--color-white); background: var(--color-panel); border-radius: 3px; font-size: 9.6cqw; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
 .book-label small { display: block; margin-top: 4cqw; padding-top: 3cqw; border-top: 1px solid var(--color-sky); font-size: 7cqw; font-weight: 600; letter-spacing: 0; }

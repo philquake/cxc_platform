@@ -34,6 +34,11 @@ class CoreViewTests(TestCase):
 		self.assertContains(response, 'id="exam-date"')
 		self.assertEqual(response.context["lesson_max"], 1)
 
+	def test_home_has_the_parts_the_book_shelf_script_fills(self):
+		response = self.client.get(reverse("home"))
+		for part in ('class="books"', 'class="book-open"', 'class="q-options"', "js/home.js"):
+			self.assertContains(response, part)
+
 	def test_sitemap_lists_only_public_active_pages(self):
 		subject = Subject.objects.create(name="Mathematics", code="MATH")
 		hidden = Subject.objects.create(name="Hidden", code="HID", is_active=False)

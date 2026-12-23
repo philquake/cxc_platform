@@ -17,17 +17,17 @@
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/learn.css' %}?v=1.7">
-    <link rel="stylesheet" href="{% static 'css/home.css' %}?v=14.2">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}?v=15.2">
 {% endblock %}
 
 {% block content %}
 <div class="home">
 
     <section class="hero" aria-labelledby="hero-title">
-        <div class="learn-wrap hero-grid">
+        <div class="learn-wrap hero-head">
+            <h1 id="hero-title">Every answer, explained.</h1>
             <div class="hero-copy">
-                <h1 id="hero-title">Practice that explains every answer.</h1>
-                <p>Lessons, quizzes and mock exams for CSEC Information Technology and CAPE Computer Science. Miss a question and it comes back as a flashcard until you know it.</p>
+                <p>Free lessons, quizzes and mock exams for CSEC Information Technology and CAPE Computer Science.</p>
                 <div class="band-actions">
                     {% if user.is_authenticated %}
                         <a href="{% url 'progress:dashboard' %}" class="btn-primary-lg">Continue studying</a>
@@ -36,45 +36,61 @@
                     {% endif %}
                     <a href="{% url 'subjects:list' %}" class="btn-outline-lg">Browse courses</a>
                 </div>
+                <p class="books-tip">Or pull out a book and try a question.</p>
             </div>
-
-            <form class="q" data-ui aria-labelledby="q1">
-                <fieldset>
-                    <legend id="q1">Which device converts a computer's digital signal into an analogue signal for a telephone line?</legend>
-                    <div class="q-options">
-                        <button type="button" class="q-option" data-value="Router">Router</button>
-                        <button type="button" class="q-option" data-value="Modem" data-correct>Modem</button>
-                        <button type="button" class="q-option" data-value="Switch">Switch</button>
-                        <button type="button" class="q-option" data-value="Hub">Hub</button>
-                    </div>
-                </fieldset>
-                <div class="q-result" role="status" aria-live="polite">
-                    <p class="q-verdict"></p>
-                    <p class="q-why">A modem modulates digital data into an analogue signal to send it, and demodulates it at the other end. The name is short for modulator-demodulator. A router forwards packets between networks; switches and hubs connect devices inside one network.</p>
-                    <button type="button" class="q-next">Try again</button>
-                </div>
-                <span class="q-saved chip" aria-hidden="true">Saved to your flashcards</span>
-                <p class="q-meta">A sample CSEC IT question. Pick an answer.</p>
-            </form>
         </div>
+        {# home.js fills the shelf; without it the hero is just the headline and links. #}
+        <div class="books" role="group" aria-label="Sample questions by topic"></div>
     </section>
 
-    <section class="learn-wrap block" id="subjects" aria-labelledby="subjects-title">
-        <h2 id="subjects-title">Pick your course</h2>
-        <ul class="course-grid">
-            {% for subject in subjects %}
-            <li>
-                <a class="course-card" href="{% url 'subjects:detail' subject.slug %}">
-                    <span class="course-code">{{ subject.code }}</span>
-                    <span class="course-name">{{ subject.name }}</span>
-                    {% if subject.description %}<span class="course-text">{{ subject.description|truncatewords:24 }}</span>{% endif %}
-                    <span class="course-foot">{{ subject.lesson_count }} lesson{{ subject.lesson_count|pluralize }}, {{ subject.question_count }} question{{ subject.question_count|pluralize }}</span>
-                </a>
-            </li>
-            {% empty %}
-            <li class="learn-empty">Courses are being added. Check back soon.</li>
-            {% endfor %}
-        </ul>
+    <dialog class="book-open" aria-labelledby="book-topic">
+        <button type="button" class="book-close" aria-label="Close book">&times;</button>
+        <div class="book-page book-cover-page">
+            <h2 id="book-topic"></h2>
+            <p class="book-course"></p>
+            <svg viewBox="0 0 48 48" aria-hidden="true"></svg>
+        </div>
+        <div class="book-page">
+            <div class="q">
+                <p class="q-text" id="book-question"></p>
+                <div class="q-options" role="group" aria-labelledby="book-question"></div>
+                <div class="q-result" role="status">
+                    <p class="q-verdict"></p>
+                    <p class="q-why"></p>
+                </div>
+                <button type="button" class="q-next">Try again</button>
+            </div>
+        </div>
+    </dialog>
+
+    <section class="learn-wrap block" aria-labelledby="gaps-title">
+        <h2 id="gaps-title" data-reveal>Miss it once. See it until you know it.</h2>
+        <p class="gaps-lead">A question you get wrong becomes a flashcard. Each time you remember it, the gap before you see it again gets longer.</p>
+        <ol class="gaps">
+            <li data-reveal><strong>Today</strong><span>You miss a question. It goes into your flashcards.</span></li>
+            <li data-reveal="2"><strong>Day 1</strong><span>It comes back. You remember it.</span></li>
+            <li data-reveal="3"><strong>Day 7</strong><span>Still there, so the gap grows again.</span></li>
+            <li data-reveal="4"><strong>Day 22</strong><span>You know it. Forget it at any point and it starts over.</span></li>
+        </ol>
+    </section>
+
+    <section class="shelf" id="subjects" aria-labelledby="subjects-title">
+        <div class="learn-wrap block">
+            <h2 id="subjects-title">Pick your course</h2>
+            <ul class="course-books">
+                {% for subject in subjects %}
+                <li>
+                    <a class="course-book" href="{% url 'subjects:detail' subject.slug %}">
+                        <span class="course-book-name">{{ subject.name }}</span>
+                        {% if subject.description %}<span>{{ subject.description|truncatewords:24 }}</span>{% endif %}
+                        <span class="course-book-foot">{{ subject.lesson_count }} lesson{{ subject.lesson_count|pluralize }}, {{ subject.question_count }} question{{ subject.question_count|pluralize }}</span>
+                    </a>
+                </li>
+                {% empty %}
+                <li class="learn-empty">Courses are being added. Check back soon.</li>
+                {% endfor %}
+            </ul>
+        </div>
     </section>
 
     <section class="loop" aria-labelledby="loop-title">
@@ -141,5 +157,5 @@
     </section>
 
 </div>
-<script src="{% static 'js/home.js' %}?v=4.0" defer></script>
+<script src="{% static 'js/home.js' %}?v=5.0" defer></script>
 {% endblock %}
